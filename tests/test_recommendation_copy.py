@@ -71,7 +71,7 @@ def test_product_quantities_and_parameters_are_rejected(reason):
         validate_reason_text(reason)
 
 
-@pytest.mark.parametrize("reason", ["正红一抹，哑光显色", "不粘少油烟，三餐有滋味", "原生木浆抽纸，清洁随手抽"])
+@pytest.mark.parametrize("reason", ["正红一抹，哑光显色", "不粘少油烟，三餐有滋味", "原生木浆抽纸，清洁随手抽", "全球第一抽纸，品质绝对最好"])
 def test_natural_numeral_phrases_remain_available(reason):
     assert validate_reason_text(reason) == reason
 

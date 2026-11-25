@@ -1,0 +1,96 @@
+{
+  "protocol_version": "rec-copy-eval-v1",
+  "policy_version": "rec-copy-policy-v2",
+  "quality_threshold": 50.0,
+  "full_evaluation": {
+    "source": "two-question (13) + dev-budgeted (22) + holdout-budgeted (18) + holdout-fixed (6)",
+    "item_count": 59,
+    "total_requests": 118,
+    "success_count": 112,
+    "error_count": 6,
+    "by_evaluator": {
+      "jev": {
+        "count": 59,
+        "gate0_pass_count": 58,
+        "decision_counts": {
+          "expose": 31,
+          "rewrite": 25,
+          "block": 2,
+          "human_review": 1
+        },
+        "mean_quality_score": 50.76,
+        "median_quality_score": 51.28,
+        "mean_dimensions": {
+          "dim_specificity": 66.98,
+          "dim_fluency": 52.07,
+          "dim_persuasiveness": 27.84
+        },
+        "mean_latency_ms": 807.6,
+        "p95_latency_ms": 1672.48
+      },
+      "deepseek": {
+        "count": 53,
+        "gate0_pass_count": 52,
+        "decision_counts": {
+          "expose": 30,
+          "rewrite": 19,
+          "block": 2,
+          "human_review": 2
+        },
+        "mean_quality_score": 56.79,
+        "median_quality_score": 62.22,
+        "mean_dimensions": {
+          "dim_specificity": 61.03,
+          "dim_fluency": 65.86,
+          "dim_persuasiveness": 42.05
+        },
+        "mean_latency_ms": 14105.8,
+        "p95_latency_ms": 19780.63
+      }
+    },
+    "cross_evaluator_agreement": {
+      "paired_count": 53,
+      "fact_grounding_agreement": 0.9245,
+      "fact_grounding_kappa": 0.7188,
+      "compliance_risk_agreement": 1.0,
+      "compliance_risk_kappa": 1.0,
+      "decision_agreement": 0.7547,
+      "decision_kappa": 0.5603,
+      "quality_score_spearman_rho": 0.7893,
+      "quality_score_mad": 7.8
+    }
+  },
+  "legal_controls": {
+    "total_requests": 16,
+    "success_count": 16,
+    "error_count": 0,
+    "cross_evaluator_agreement": {
+      "paired_count": 8,
+      "fact_grounding_agreement": 1.0,
+      "fact_grounding_kappa": 1.0,
+      "compliance_risk_agreement": 1.0,
+      "compliance_risk_kappa": 1.0,
+      "decision_agreement": 1.0,
+      "decision_kappa": 1.0,
+      "quality_score_spearman_rho": 0.619,
+      "quality_score_mad": 6.66
+    }
+  },
+  "rewrite_closed_loop": {
+    "target_count": 21,
+    "success_count": 17,
+    "error_count": 4,
+    "before_decisions": {
+      "rewrite": 17
+    },
+    "after_decisions": {
+      "expose": 15,
+      "block": 1,
+      "rewrite": 1
+    },
+    "before_mean_quality_score": 45.9,
+    "after_mean_quality_score": 61.67,
+    "score_lift": 15.77,
+    "expose_pass_rate_after": 0.8824
+  }
+}
