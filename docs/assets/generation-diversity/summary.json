@@ -1,0 +1,648 @@
+{
+  "cohorts": [
+    {
+      "cohort": "rule_template_baseline_200",
+      "rec_count": 200,
+      "task_count": 200,
+      "mean_char_length": 18.12,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 104,
+        "unique_reason_ratio": 0.52,
+        "distinct_1": 0.1275,
+        "distinct_2": 0.2234,
+        "distinct_3": 0.2736,
+        "opening_prefix_unique_ratio": 0.5,
+        "first_clause_unique_ratio": 0.52,
+        "mean_pairwise_jaccard_bigram": 0.0701,
+        "cliche_template_rate": 1.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 24,
+          "audience_callout": 12,
+          "spec_or_material": 200,
+          "function_or_benefit": 200,
+          "dialogue_or_question": 0,
+          "promo_or_value": 11
+        },
+        "rates": {
+          "scene_anchor": 0.12,
+          "audience_callout": 0.06,
+          "spec_or_material": 1.0,
+          "function_or_benefit": 1.0,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.055
+        },
+        "primary_counts": {
+          "spec_or_material": 175,
+          "scene_anchor": 24,
+          "audience_callout": 1
+        },
+        "active_angle_count": 5,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.5364,
+        "angle_normalized_entropy": 0.5944,
+        "multi_angle_rate": 1.0,
+        "mean_evidence_fields": 3.0,
+        "evidence_field_entropy_bits": 1.585,
+        "user_evidence_usage_rate": 0.0
+      },
+      "exploration": {
+        "unique_item_count": 104,
+        "unique_item_ratio": 0.52,
+        "catalog_item_coverage_rate": 0.5622,
+        "category_l1_covered": 8,
+        "category_l2_covered": 32,
+        "category_l1_entropy_bits": 2.6889,
+        "cross_category_exploration_rate": 0.0,
+        "compatible_exploration_among_cross_rate": null,
+        "multi_rec_task_count": 0,
+        "intra_list_category_diversity": null,
+        "novelty_vs_baseline_rate": null
+      },
+      "personalization": {
+        "known_user_rec_count": 200,
+        "category_pref_match_rate": 1.0,
+        "scene_tag_match_rate": 0.55,
+        "signal_eligible_count": 200,
+        "feedback_or_cart_alignment_rate": 0.605,
+        "mean_user_relevance_score": 78.6,
+        "personalized_copy_rate": 0.34
+      }
+    },
+    {
+      "cohort": "agent_fallback_200",
+      "rec_count": 200,
+      "task_count": 200,
+      "mean_char_length": 16.09,
+      "gate0_pass_rate": 0.925,
+      "content_diversity": {
+        "unique_reason_count": 200,
+        "unique_reason_ratio": 1.0,
+        "distinct_1": 0.1225,
+        "distinct_2": 0.3727,
+        "distinct_3": 0.5947,
+        "opening_prefix_unique_ratio": 0.635,
+        "first_clause_unique_ratio": 0.88,
+        "mean_pairwise_jaccard_bigram": 0.027,
+        "cliche_template_rate": 0.005
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 112,
+          "audience_callout": 17,
+          "spec_or_material": 24,
+          "function_or_benefit": 99,
+          "dialogue_or_question": 3,
+          "promo_or_value": 18
+        },
+        "rates": {
+          "scene_anchor": 0.56,
+          "audience_callout": 0.085,
+          "spec_or_material": 0.12,
+          "function_or_benefit": 0.495,
+          "dialogue_or_question": 0.015,
+          "promo_or_value": 0.09
+        },
+        "primary_counts": {
+          "spec_or_material": 8,
+          "function_or_benefit": 25,
+          "scene_anchor": 112,
+          "other": 43,
+          "audience_callout": 7,
+          "promo_or_value": 5
+        },
+        "active_angle_count": 6,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.946,
+        "angle_normalized_entropy": 0.7528,
+        "multi_angle_rate": 0.465,
+        "mean_evidence_fields": 0.0,
+        "evidence_field_entropy_bits": 0.0,
+        "user_evidence_usage_rate": 0.0
+      },
+      "exploration": {
+        "unique_item_count": 119,
+        "unique_item_ratio": 0.595,
+        "catalog_item_coverage_rate": 0.6432,
+        "category_l1_covered": 0,
+        "category_l2_covered": 0,
+        "category_l1_entropy_bits": 0.0,
+        "cross_category_exploration_rate": null,
+        "compatible_exploration_among_cross_rate": null,
+        "multi_rec_task_count": 0,
+        "intra_list_category_diversity": null,
+        "novelty_vs_baseline_rate": 1.0
+      },
+      "personalization": {
+        "known_user_rec_count": 0,
+        "category_pref_match_rate": null,
+        "scene_tag_match_rate": null,
+        "signal_eligible_count": 0,
+        "feedback_or_cart_alignment_rate": null,
+        "mean_user_relevance_score": null,
+        "personalized_copy_rate": null
+      }
+    },
+    {
+      "cohort": "corpus_reference_300",
+      "rec_count": 300,
+      "task_count": 300,
+      "mean_char_length": 17.38,
+      "gate0_pass_rate": null,
+      "content_diversity": {
+        "unique_reason_count": 300,
+        "unique_reason_ratio": 1.0,
+        "distinct_1": 0.1641,
+        "distinct_2": 0.6398,
+        "distinct_3": 0.8591,
+        "opening_prefix_unique_ratio": 0.9633,
+        "first_clause_unique_ratio": 1.0,
+        "mean_pairwise_jaccard_bigram": 0.0035,
+        "cliche_template_rate": 0.0033
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 75,
+          "audience_callout": 17,
+          "spec_or_material": 16,
+          "function_or_benefit": 66,
+          "dialogue_or_question": 78,
+          "promo_or_value": 40
+        },
+        "rates": {
+          "scene_anchor": 0.25,
+          "audience_callout": 0.0567,
+          "spec_or_material": 0.0533,
+          "function_or_benefit": 0.22,
+          "dialogue_or_question": 0.26,
+          "promo_or_value": 0.1333
+        },
+        "primary_counts": {
+          "scene_anchor": 75,
+          "function_or_benefit": 41,
+          "other": 98,
+          "dialogue_or_question": 48,
+          "spec_or_material": 14,
+          "audience_callout": 5,
+          "promo_or_value": 19
+        },
+        "active_angle_count": 6,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 2.3586,
+        "angle_normalized_entropy": 0.9124,
+        "multi_angle_rate": 0.25,
+        "mean_evidence_fields": 0.0,
+        "evidence_field_entropy_bits": 0.0,
+        "user_evidence_usage_rate": 0.0
+      },
+      "exploration": {
+        "unique_item_count": 0,
+        "unique_item_ratio": null,
+        "catalog_item_coverage_rate": null,
+        "category_l1_covered": 0,
+        "category_l2_covered": 0,
+        "category_l1_entropy_bits": 0.0,
+        "cross_category_exploration_rate": null,
+        "compatible_exploration_among_cross_rate": null,
+        "multi_rec_task_count": 0,
+        "intra_list_category_diversity": null,
+        "novelty_vs_baseline_rate": null
+      },
+      "personalization": {
+        "known_user_rec_count": 0,
+        "category_pref_match_rate": null,
+        "scene_tag_match_rate": null,
+        "signal_eligible_count": 0,
+        "feedback_or_cart_alignment_rate": null,
+        "mean_user_relevance_score": null,
+        "personalized_copy_rate": null
+      }
+    },
+    {
+      "cohort": "matched_holdout_fixed",
+      "rec_count": 9,
+      "task_count": 3,
+      "mean_char_length": 9.33,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 9,
+        "unique_reason_ratio": 1.0,
+        "distinct_1": 0.6154,
+        "distinct_2": 0.7246,
+        "distinct_3": 0.7667,
+        "opening_prefix_unique_ratio": 0.6667,
+        "first_clause_unique_ratio": 0.6667,
+        "mean_pairwise_jaccard_bigram": 0.0507,
+        "cliche_template_rate": 0.2222
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 9,
+          "audience_callout": 1,
+          "spec_or_material": 6,
+          "function_or_benefit": 6,
+          "dialogue_or_question": 0,
+          "promo_or_value": 1
+        },
+        "rates": {
+          "scene_anchor": 1.0,
+          "audience_callout": 0.1111,
+          "spec_or_material": 0.6667,
+          "function_or_benefit": 0.6667,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.1111
+        },
+        "primary_counts": {
+          "scene_anchor": 9
+        },
+        "active_angle_count": 5,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.9345,
+        "angle_normalized_entropy": 0.7484,
+        "multi_angle_rate": 1.0,
+        "mean_evidence_fields": 5.0,
+        "evidence_field_entropy_bits": 3.1242,
+        "user_evidence_usage_rate": 0.2222
+      },
+      "exploration": {
+        "unique_item_count": 6,
+        "unique_item_ratio": 0.6667,
+        "catalog_item_coverage_rate": 0.0324,
+        "category_l1_covered": 2,
+        "category_l2_covered": 5,
+        "category_l1_entropy_bits": 0.9183,
+        "cross_category_exploration_rate": 0.0,
+        "compatible_exploration_among_cross_rate": null,
+        "multi_rec_task_count": 3,
+        "intra_list_category_diversity": 0.3333,
+        "novelty_vs_baseline_rate": null
+      },
+      "personalization": {
+        "known_user_rec_count": 9,
+        "category_pref_match_rate": 1.0,
+        "scene_tag_match_rate": 0.3333,
+        "signal_eligible_count": 9,
+        "feedback_or_cart_alignment_rate": 0.4444,
+        "mean_user_relevance_score": 68.89,
+        "personalized_copy_rate": 0.4444
+      }
+    },
+    {
+      "cohort": "matched_holdout_adaptive",
+      "rec_count": 12,
+      "task_count": 4,
+      "mean_char_length": 10.08,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 12,
+        "unique_reason_ratio": 1.0,
+        "distinct_1": 0.8435,
+        "distinct_2": 0.9612,
+        "distinct_3": 1.0,
+        "opening_prefix_unique_ratio": 1.0,
+        "first_clause_unique_ratio": 1.0,
+        "mean_pairwise_jaccard_bigram": 0.0047,
+        "cliche_template_rate": 0.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 8,
+          "audience_callout": 2,
+          "spec_or_material": 12,
+          "function_or_benefit": 12,
+          "dialogue_or_question": 0,
+          "promo_or_value": 0
+        },
+        "rates": {
+          "scene_anchor": 0.6667,
+          "audience_callout": 0.1667,
+          "spec_or_material": 1.0,
+          "function_or_benefit": 1.0,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.0
+        },
+        "primary_counts": {
+          "spec_or_material": 4,
+          "scene_anchor": 8
+        },
+        "active_angle_count": 4,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.7922,
+        "angle_normalized_entropy": 0.6933,
+        "multi_angle_rate": 1.0,
+        "mean_evidence_fields": 5.0,
+        "evidence_field_entropy_bits": 3.0378,
+        "user_evidence_usage_rate": 0.25
+      },
+      "exploration": {
+        "unique_item_count": 12,
+        "unique_item_ratio": 1.0,
+        "catalog_item_coverage_rate": 0.0649,
+        "category_l1_covered": 7,
+        "category_l2_covered": 12,
+        "category_l1_entropy_bits": 2.6887,
+        "cross_category_exploration_rate": 0.0833,
+        "compatible_exploration_among_cross_rate": 1.0,
+        "multi_rec_task_count": 4,
+        "intra_list_category_diversity": 1.0,
+        "novelty_vs_baseline_rate": 1.0
+      },
+      "personalization": {
+        "known_user_rec_count": 12,
+        "category_pref_match_rate": 0.9167,
+        "scene_tag_match_rate": 0.6667,
+        "signal_eligible_count": 12,
+        "feedback_or_cart_alignment_rate": 0.9167,
+        "mean_user_relevance_score": 84.17,
+        "personalized_copy_rate": 0.5833
+      }
+    },
+    {
+      "cohort": "matched_holdout_budgeted",
+      "rec_count": 16,
+      "task_count": 7,
+      "mean_char_length": 8.62,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 15,
+        "unique_reason_ratio": 0.9375,
+        "distinct_1": 0.7279,
+        "distinct_2": 0.8333,
+        "distinct_3": 0.8942,
+        "opening_prefix_unique_ratio": 0.9375,
+        "first_clause_unique_ratio": 0.9375,
+        "mean_pairwise_jaccard_bigram": 0.0243,
+        "cliche_template_rate": 0.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 7,
+          "audience_callout": 5,
+          "spec_or_material": 15,
+          "function_or_benefit": 12,
+          "dialogue_or_question": 0,
+          "promo_or_value": 1
+        },
+        "rates": {
+          "scene_anchor": 0.4375,
+          "audience_callout": 0.3125,
+          "spec_or_material": 0.9375,
+          "function_or_benefit": 0.75,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.0625
+        },
+        "primary_counts": {
+          "spec_or_material": 8,
+          "scene_anchor": 7,
+          "audience_callout": 1
+        },
+        "active_angle_count": 5,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.9998,
+        "angle_normalized_entropy": 0.7736,
+        "multi_angle_rate": 1.0,
+        "mean_evidence_fields": 5.06,
+        "evidence_field_entropy_bits": 3.1792,
+        "user_evidence_usage_rate": 0.5
+      },
+      "exploration": {
+        "unique_item_count": 15,
+        "unique_item_ratio": 0.9375,
+        "catalog_item_coverage_rate": 0.0811,
+        "category_l1_covered": 6,
+        "category_l2_covered": 13,
+        "category_l1_entropy_bits": 2.43,
+        "cross_category_exploration_rate": 0.125,
+        "compatible_exploration_among_cross_rate": 1.0,
+        "multi_rec_task_count": 6,
+        "intra_list_category_diversity": 0.8889,
+        "novelty_vs_baseline_rate": 0.9375
+      },
+      "personalization": {
+        "known_user_rec_count": 16,
+        "category_pref_match_rate": 0.875,
+        "scene_tag_match_rate": 0.625,
+        "signal_eligible_count": 16,
+        "feedback_or_cart_alignment_rate": 1.0,
+        "mean_user_relevance_score": 82.5,
+        "personalized_copy_rate": 0.6875
+      }
+    },
+    {
+      "cohort": "dev_adaptive",
+      "rec_count": 27,
+      "task_count": 9,
+      "mean_char_length": 9.26,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 26,
+        "unique_reason_ratio": 0.963,
+        "distinct_1": 0.5926,
+        "distinct_2": 0.7685,
+        "distinct_3": 0.8466,
+        "opening_prefix_unique_ratio": 0.7407,
+        "first_clause_unique_ratio": 0.963,
+        "mean_pairwise_jaccard_bigram": 0.0181,
+        "cliche_template_rate": 0.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 14,
+          "audience_callout": 4,
+          "spec_or_material": 21,
+          "function_or_benefit": 23,
+          "dialogue_or_question": 0,
+          "promo_or_value": 1
+        },
+        "rates": {
+          "scene_anchor": 0.5185,
+          "audience_callout": 0.1481,
+          "spec_or_material": 0.7778,
+          "function_or_benefit": 0.8519,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.037
+        },
+        "primary_counts": {
+          "scene_anchor": 14,
+          "spec_or_material": 10,
+          "function_or_benefit": 2,
+          "audience_callout": 1
+        },
+        "active_angle_count": 5,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.8887,
+        "angle_normalized_entropy": 0.7306,
+        "multi_angle_rate": 0.9259,
+        "mean_evidence_fields": 5.0,
+        "evidence_field_entropy_bits": 3.1891,
+        "user_evidence_usage_rate": 0.6296
+      },
+      "exploration": {
+        "unique_item_count": 21,
+        "unique_item_ratio": 0.7778,
+        "catalog_item_coverage_rate": 0.1135,
+        "category_l1_covered": 7,
+        "category_l2_covered": 18,
+        "category_l1_entropy_bits": 2.5979,
+        "cross_category_exploration_rate": 0.037,
+        "compatible_exploration_among_cross_rate": 1.0,
+        "multi_rec_task_count": 9,
+        "intra_list_category_diversity": 0.7407,
+        "novelty_vs_baseline_rate": null
+      },
+      "personalization": {
+        "known_user_rec_count": 27,
+        "category_pref_match_rate": 0.963,
+        "scene_tag_match_rate": 0.5926,
+        "signal_eligible_count": 27,
+        "feedback_or_cart_alignment_rate": 0.7778,
+        "mean_user_relevance_score": 81.48,
+        "personalized_copy_rate": 0.8148
+      }
+    },
+    {
+      "cohort": "dev_budgeted",
+      "rec_count": 22,
+      "task_count": 9,
+      "mean_char_length": 8.82,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 21,
+        "unique_reason_ratio": 0.9545,
+        "distinct_1": 0.7234,
+        "distinct_2": 0.8313,
+        "distinct_3": 0.8681,
+        "opening_prefix_unique_ratio": 0.8182,
+        "first_clause_unique_ratio": 0.9545,
+        "mean_pairwise_jaccard_bigram": 0.0148,
+        "cliche_template_rate": 0.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 13,
+          "audience_callout": 3,
+          "spec_or_material": 20,
+          "function_or_benefit": 16,
+          "dialogue_or_question": 0,
+          "promo_or_value": 1
+        },
+        "rates": {
+          "scene_anchor": 0.5909,
+          "audience_callout": 0.1364,
+          "spec_or_material": 0.9091,
+          "function_or_benefit": 0.7273,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.0455
+        },
+        "primary_counts": {
+          "function_or_benefit": 2,
+          "spec_or_material": 7,
+          "scene_anchor": 13
+        },
+        "active_angle_count": 5,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.8921,
+        "angle_normalized_entropy": 0.732,
+        "multi_angle_rate": 0.8636,
+        "mean_evidence_fields": 5.05,
+        "evidence_field_entropy_bits": 3.055,
+        "user_evidence_usage_rate": 0.2727
+      },
+      "exploration": {
+        "unique_item_count": 20,
+        "unique_item_ratio": 0.9091,
+        "catalog_item_coverage_rate": 0.1081,
+        "category_l1_covered": 8,
+        "category_l2_covered": 16,
+        "category_l1_entropy_bits": 2.8231,
+        "cross_category_exploration_rate": 0.0909,
+        "compatible_exploration_among_cross_rate": 1.0,
+        "multi_rec_task_count": 7,
+        "intra_list_category_diversity": 0.8571,
+        "novelty_vs_baseline_rate": null
+      },
+      "personalization": {
+        "known_user_rec_count": 22,
+        "category_pref_match_rate": 0.9091,
+        "scene_tag_match_rate": 0.5455,
+        "signal_eligible_count": 22,
+        "feedback_or_cart_alignment_rate": 0.8182,
+        "mean_user_relevance_score": 78.18,
+        "personalized_copy_rate": 0.5455
+      }
+    },
+    {
+      "cohort": "holdout_budgeted",
+      "rec_count": 18,
+      "task_count": 7,
+      "mean_char_length": 7.72,
+      "gate0_pass_rate": 0.0,
+      "content_diversity": {
+        "unique_reason_count": 17,
+        "unique_reason_ratio": 0.9444,
+        "distinct_1": 0.6763,
+        "distinct_2": 0.7851,
+        "distinct_3": 0.8641,
+        "opening_prefix_unique_ratio": 0.9444,
+        "first_clause_unique_ratio": 0.9444,
+        "mean_pairwise_jaccard_bigram": 0.0242,
+        "cliche_template_rate": 0.0
+      },
+      "expression_angles": {
+        "counts": {
+          "scene_anchor": 8,
+          "audience_callout": 4,
+          "spec_or_material": 17,
+          "function_or_benefit": 15,
+          "dialogue_or_question": 0,
+          "promo_or_value": 0
+        },
+        "rates": {
+          "scene_anchor": 0.4444,
+          "audience_callout": 0.2222,
+          "spec_or_material": 0.9444,
+          "function_or_benefit": 0.8333,
+          "dialogue_or_question": 0.0,
+          "promo_or_value": 0.0
+        },
+        "primary_counts": {
+          "spec_or_material": 8,
+          "scene_anchor": 8,
+          "audience_callout": 2
+        },
+        "active_angle_count": 4,
+        "total_angle_types": 6,
+        "angle_shannon_entropy_bits": 1.821,
+        "angle_normalized_entropy": 0.7045,
+        "multi_angle_rate": 1.0,
+        "mean_evidence_fields": 4.94,
+        "evidence_field_entropy_bits": 3.2574,
+        "user_evidence_usage_rate": 0.2222
+      },
+      "exploration": {
+        "unique_item_count": 17,
+        "unique_item_ratio": 0.9444,
+        "catalog_item_coverage_rate": 0.0919,
+        "category_l1_covered": 6,
+        "category_l2_covered": 13,
+        "category_l1_entropy_bits": 2.4411,
+        "cross_category_exploration_rate": 0.0556,
+        "compatible_exploration_among_cross_rate": 1.0,
+        "multi_rec_task_count": 6,
+        "intra_list_category_diversity": 0.8333,
+        "novelty_vs_baseline_rate": 0.9444
+      },
+      "personalization": {
+        "known_user_rec_count": 18,
+        "category_pref_match_rate": 0.9444,
+        "scene_tag_match_rate": 0.6667,
+        "signal_eligible_count": 18,
+        "feedback_or_cart_alignment_rate": 1.0,
+        "mean_user_relevance_score": 87.22,
+        "personalized_copy_rate": 0.5556
+      }
+    }
+  ]
+}

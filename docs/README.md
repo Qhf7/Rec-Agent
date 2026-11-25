@@ -17,5 +17,6 @@ Rec-Agent 将商品推荐与 Jev 审核连接为一个可视化工作流。按�
 | 查看能力建设状态 | [任务清单与进度](AGENT_ROADMAP.md) |
 | 对比评审模型与思考配置 | [六模型与官方价成本对照](MODEL_PROVIDER_COMPARISON.md) |
 | 比较各模型的风险、评分与最终处置 | [商品理由判断与 Jev 对照](JEV_MODEL_JUDGMENT_COMPARISON.md) |
+| 多维文案质量、多样性、探索与相关性 | [文案与生成侧评测](COPY_AND_GENERATION_EVALUATION.md) |
 
 [返回项目首页](../README.md)
