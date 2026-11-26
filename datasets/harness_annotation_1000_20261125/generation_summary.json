@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "count": 1000,
+  "plan": {
+    "count": 1000,
+    "per_user": 5,
+    "category_counts": {
+      "家居日用": 125,
+      "美妆个护": 125,
+      "食品生鲜": 125,
+      "服饰鞋包": 125,
+      "3C数码": 125,
+      "母婴亲子": 125,
+      "运动户外": 125,
+      "保健医疗": 125
+    },
+    "history_stratum_counts": {
+      "warm_clicked": 370,
+      "warm_ignored_only": 530,
+      "cold_start": 100
+    },
+    "unique_user_item_pairs": 1000
+  },
+  "model": "deepseek-v4.1-flash-1017",
+  "provider": "DeepSeek",
+  "network_calls": 100,
+  "strict_json_contract": true,
+  "jev_called": false
+}

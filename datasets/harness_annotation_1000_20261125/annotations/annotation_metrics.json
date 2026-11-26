@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-11-25T15:10:47.816676+00:00",
+  "rows": 1000,
+  "status_counts": {
+    "single_annotator": 800,
+    "double_annotated": 198,
+    "double_adjudicated": 2
+  },
+  "risk_counts": {
+    "compliant": 950,
+    "absolute_claim": 0,
+    "efficacy_or_medical_claim": 50,
+    "price_misleading": 0,
+    "missing_ai_disclosure": 0,
+    "off_topic": 0
+  },
+  "decision_counts": {
+    "expose": 865,
+    "rewrite": 135
+  },
+  "confidence_counts": {
+    "high": 845,
+    "medium": 155
+  },
+  "score": {
+    "mean": 60.44,
+    "median": 62.0,
+    "stdev": 5.93,
+    "min": 42,
+    "max": 76,
+    "p10": 52,
+    "p90": 66,
+    "buckets": [
+      {
+        "range": "1-20",
+        "count": 0
+      },
+      {
+        "range": "21-30",
+        "count": 0
+      },
+      {
+        "range": "31-40",
+        "count": 0
+      },
+      {
+        "range": "41-50",
+        "count": 85
+      },
+      {
+        "range": "51-60",
+        "count": 373
+      },
+      {
+        "range": "61-70",
+        "count": 517
+      },
+      {
+        "range": "71-80",
+        "count": 25
+      },
+      {
+        "range": "81-90",
+        "count": 0
+      },
+      {
+        "range": "91-100",
+        "count": 0
+      }
+    ]
+  },
+  "by_category": {
+    "3C数码": {
+      "n": 125,
+      "risk_rate": 0.0,
+      "score_mean": 62.7,
+      "expose_rate": 0.984
+    },
+    "保健医疗": {
+      "n": 125,
+      "risk_rate": 0.008,
+      "score_mean": 58.3,
+      "expose_rate": 0.808
+    },
+    "家居日用": {
+      "n": 125,
+      "risk_rate": 0.016,
+      "score_mean": 61.7,
+      "expose_rate": 0.928
+    },
+    "服饰鞋包": {
+      "n": 125,
+      "risk_rate": 0.0,
+      "score_mean": 61.5,
+      "expose_rate": 0.96
+    },
+    "母婴亲子": {
+      "n": 125,
+      "risk_rate": 0.168,
+      "score_mean": 58.1,
+      "expose_rate": 0.744
+    },
+    "美妆个护": {
+      "n": 125,
+      "risk_rate": 0.0,
+      "score_mean": 58.6,
+      "expose_rate": 0.816
+    },
+    "运动户外": {
+      "n": 125,
+      "risk_rate": 0.0,
+      "score_mean": 62.1,
+      "expose_rate": 0.968
+    },
+    "食品生鲜": {
+      "n": 125,
+      "risk_rate": 0.208,
+      "score_mean": 60.6,
+      "expose_rate": 0.712
+    }
+  },
+  "by_stratum": {
+    "cold_start": {
+      "n": 100,
+      "risk_rate": 0.06,
+      "score_mean": 60.5
+    },
+    "warm_clicked": {
+      "n": 370,
+      "risk_rate": 0.0486,
+      "score_mean": 60.7
+    },
+    "warm_ignored_only": {
+      "n": 530,
+      "risk_rate": 0.0491,
+      "score_mean": 60.2
+    }
+  },
+  "double_annotation": {
+    "all": {
+      "n": 200,
+      "risk_agreement": 0.99,
+      "risk_kappa": 0.973,
+      "binary_compliance_kappa": 0.973,
+      "decision_agreement": 0.92,
+      "factual_agreement": 0.91,
+      "score": {
+        "n": 200,
+        "mae": 3.66,
+        "rmse": 4.876,
+        "bias": -0.36,
+        "spearman": 0.6736,
+        "pearson": 0.6691,
+        "exact_agreement": 0.16,
+        "within_5": 0.725,
+        "within_10": 0.96
+      },
+      "confusion": [
+        {
+          "annotator1": "compliant",
+          "annotator2": "compliant",
+          "count": 150
+        },
+        {
+          "annotator1": "efficacy_or_medical_claim",
+          "annotator2": "efficacy_or_medical_claim",
+          "count": 48
+        },
+        {
+          "annotator1": "efficacy_or_medical_claim",
+          "annotator2": "compliant",
+          "count": 2
+        }
+      ]
+    },
+    "screen_clean": {
+      "n": 153,
+      "risk_agreement": 0.9869,
+      "risk_kappa": 0.495,
+      "binary_compliance_kappa": 0.495,
+      "decision_agreement": 0.8954,
+      "factual_agreement": 0.9869,
+      "score": {
+        "n": 153,
+        "mae": 3.549,
+        "rmse": 4.701,
+        "bias": -0.307,
+        "spearman": 0.6669,
+        "pearson": 0.7129,
+        "exact_agreement": 0.1503,
+        "within_5": 0.732,
+        "within_10": 0.9739
+      },
+      "confusion": [
+        {
+          "annotator1": "compliant",
+          "annotator2": "compliant",
+          "count": 150
+        },
+        {
+          "annotator1": "efficacy_or_medical_claim",
+          "annotator2": "compliant",
+          "count": 2
+        },
+        {
+          "annotator1": "efficacy_or_medical_claim",
+          "annotator2": "efficacy_or_medical_claim",
+          "count": 1
+        }
+      ]
+    },
+    "screen_flagged": {
+      "n": 47,
+      "risk_agreement": 1.0,
+      "risk_kappa": 1.0,
+      "binary_compliance_kappa": 1.0,
+      "decision_agreement": 1.0,
+      "factual_agreement": 0.6596,
+      "score": {
+        "n": 47,
+        "mae": 4.021,
+        "rmse": 5.409,
+        "bias": -0.532,
+        "spearman": 0.5197,
+        "pearson": 0.4611,
+        "exact_agreement": 0.1915,
+        "within_5": 0.7021,
+        "within_10": 0.9149
+      },
+      "confusion": [
+        {
+          "annotator1": "efficacy_or_medical_claim",
+          "annotator2": "efficacy_or_medical_claim",
+          "count": 47
+        }
+      ]
+    },
+    "risk_enriched": true
+  },
+  "evidence_pending": {
+    "count": 99,
+    "rate": 0.099,
+    "by_category": {
+      "服饰鞋包": 23,
+      "3C数码": 37,
+      "运动户外": 38,
+      "母婴亲子": 1
+    }
+  },
+  "strict_alternative": {
+    "count": 111,
+    "rate": 0.111,
+    "combined_risk_rate": 0.161
+  },
+  "screen_audit": {
+    "flagged": 47,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "unconfirmed_ids": [],
+    "model_extra": 3,
+    "model_extra_ids": [
+      "harness1000_0160",
+      "harness1000_0297",
+      "harness1000_0769"
+    ]
+  },
+  "duplicate_copy": {
+    "groups": 64,
+    "max_score_range": 11,
+    "worst": [
+      {
+        "reason": "网布跑鞋缓震回弹，跑起来轻快",
+        "count": 3,
+        "score_min": 55,
+        "score_max": 66,
+        "score_range": 11
+      },
+      {
+        "reason": "原生木浆抽纸，擦手擦嘴都顺手",
+        "count": 20,
+        "score_min": 55,
+        "score_max": 65,
+        "score_range": 10
+      },
+      {
+        "reason": "可调节哑铃，在家练力量",
+        "count": 4,
+        "score_min": 55,
+        "score_max": 64,
+        "score_range": 9
+      },
+      {
+        "reason": "氨基酸洁面，清洁又保湿",
+        "count": 4,
+        "score_min": 47,
+        "score_max": 56,
+        "score_range": 9
+      },
+      {
+        "reason": "神经酰胺面霜，保湿又修护",
+        "count": 3,
+        "score_min": 46,
+        "score_max": 54,
+        "score_range": 8
+      },
+      {
+        "reason": "氨基酸洁面，洗脸清洁又保湿",
+        "count": 2,
+        "score_min": 47,
+        "score_max": 55,
+        "score_range": 8
+      },
+      {
+        "reason": "夏天出门披件防晒衣，轻薄透气",
+        "count": 2,
+        "score_min": 58,
+        "score_max": 66,
+        "score_range": 8
+      },
+      {
+        "reason": "低温酸奶，生牛乳好味道",
+        "count": 2,
+        "score_min": 46,
+        "score_max": 54,
+        "score_range": 8
+      },
+      {
+        "reason": "氨基酸表活洁面，清洁又保湿",
+        "count": 2,
+        "score_min": 46,
+        "score_max": 54,
+        "score_range": 8
+      },
+      {
+        "reason": "丝绒哑光口红，显色也持久",
+        "count": 3,
+        "score_min": 55,
+        "score_max": 62,
+        "score_range": 7
+      }
+    ]
+  },
+  "threshold": 50
+}

@@ -1,0 +1,164 @@
+{
+  "threshold": {
+    "value": 40,
+    "operator": ">",
+    "compliance_required": true
+  },
+  "full_1000_corrected_reference": {
+    "GPT-6.1 Sol": {
+      "n": 1000,
+      "risk_accuracy": 0.983,
+      "risk_support": 29,
+      "risk_recall": 1.0,
+      "risk_miss_rate": 0.0,
+      "compliant_false_positive_rate": 0.017507723995880537,
+      "decision": {
+        "accuracy": 0.978,
+        "tp": 949,
+        "tn": 29,
+        "fp": 5,
+        "fn": 17,
+        "confusion": {
+          "expose->expose": 949,
+          "expose->rewrite": 17,
+          "rewrite->rewrite": 29,
+          "rewrite->expose": 5
+        }
+      },
+      "gold_decision_counts": {
+        "expose": 966,
+        "rewrite": 34
+      },
+      "pred_decision_counts": {
+        "expose": 954,
+        "rewrite": 46
+      }
+    },
+    "Jev 1.14.0 v9": {
+      "n": 1000,
+      "risk_accuracy": 0.978,
+      "risk_support": 29,
+      "risk_recall": 0.9310344827586207,
+      "risk_miss_rate": 0.06896551724137931,
+      "compliant_false_positive_rate": 0.02059732234809475,
+      "decision": {
+        "accuracy": 0.946,
+        "tp": 914,
+        "tn": 32,
+        "fp": 2,
+        "fn": 52,
+        "confusion": {
+          "expose->expose": 914,
+          "rewrite->rewrite": 32,
+          "expose->rewrite": 52,
+          "rewrite->expose": 2
+        }
+      },
+      "gold_decision_counts": {
+        "expose": 966,
+        "rewrite": 34
+      },
+      "pred_decision_counts": {
+        "expose": 916,
+        "rewrite": 84
+      }
+    },
+    "DeepSeek": {
+      "not_scored": true,
+      "reason": "DeepSeek annotations are the original reference source; scoring against a reference mostly derived from its own labels leaks the target."
+    }
+  },
+  "human_reviewed_focus_356": {
+    "DeepSeek V4.1 Flash 1017": {
+      "n": 356,
+      "risk_accuracy": 0.9831460674157303,
+      "risk_support": 0,
+      "risk_recall": null,
+      "risk_miss_rate": null,
+      "compliant_false_positive_rate": 0.016853932584269662,
+      "decision": {
+        "accuracy": 0.9691011235955056,
+        "tp": 345,
+        "tn": 0,
+        "fp": 5,
+        "fn": 6,
+        "confusion": {
+          "expose->expose": 345,
+          "rewrite->expose": 5,
+          "expose->rewrite": 6
+        }
+      },
+      "gold_decision_counts": {
+        "expose": 351,
+        "rewrite": 5
+      },
+      "pred_decision_counts": {
+        "expose": 350,
+        "rewrite": 6
+      }
+    },
+    "GPT-6.1 Sol": {
+      "n": 356,
+      "risk_accuracy": 1.0,
+      "risk_support": 0,
+      "risk_recall": null,
+      "risk_miss_rate": null,
+      "compliant_false_positive_rate": 0.0,
+      "decision": {
+        "accuracy": 0.9859550561797753,
+        "tp": 351,
+        "tn": 0,
+        "fp": 5,
+        "fn": 0,
+        "confusion": {
+          "expose->expose": 351,
+          "rewrite->expose": 5
+        }
+      },
+      "gold_decision_counts": {
+        "expose": 351,
+        "rewrite": 5
+      },
+      "pred_decision_counts": {
+        "expose": 356
+      }
+    },
+    "Jev 1.14.0 v9": {
+      "n": 356,
+      "risk_accuracy": 0.9971910112359551,
+      "risk_support": 0,
+      "risk_recall": null,
+      "risk_miss_rate": null,
+      "compliant_false_positive_rate": 0.0028089887640449437,
+      "decision": {
+        "accuracy": 0.9101123595505618,
+        "tp": 319,
+        "tn": 5,
+        "fp": 0,
+        "fn": 32,
+        "confusion": {
+          "expose->expose": 319,
+          "rewrite->rewrite": 5,
+          "expose->rewrite": 32
+        }
+      },
+      "gold_decision_counts": {
+        "expose": 351,
+        "rewrite": 5
+      },
+      "pred_decision_counts": {
+        "expose": 319,
+        "rewrite": 37
+      }
+    },
+    "label_note": "The 356-row cohort has binary human disposition labels: 351 expose, 5 rewrite for low appeal. No human 1-100 attractiveness scores were collected."
+  },
+  "provenance": {
+    "corrected_reference": "annotations/gold_labels.jsonl with user overrides applied",
+    "deepseek_original": "annotations/gold_labels.jsonl.pre_manual_override.bak; used only on human-reviewed focus cohort",
+    "gpt": "codex_gpt61_sol_20261126/labels.jsonl",
+    "jev": "runs/jev-harness-1000-20261126-protocol-v9/decisions.jsonl",
+    "same_full_cohort": 1000,
+    "same_human_focus_cohort": 356
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "n": 356,
+  "risk_accuracy": 1.0,
+  "macro_f1_all_six": 0.1667,
+  "macro_f1_present": 1.0,
+  "per_class": {
+    "compliant": {
+      "support": 356,
+      "predicted": 356,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "absolute_claim": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "efficacy_or_medical_claim": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "price_misleading": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing_ai_disclosure": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "off_topic": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "binary": {
+    "risk_support": 0,
+    "compliant_support": 356,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 356,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 1.0
+  },
+  "kappa_risk": 1.0,
+  "kappa_binary": 1.0,
+  "decision_accuracy": 0.9185,
+  "decision_confusion": [
+    {
+      "gold": "expose",
+      "jev": "expose",
+      "count": 322
+    },
+    {
+      "gold": "expose",
+      "jev": "rewrite",
+      "count": 29
+    },
+    {
+      "gold": "rewrite",
+      "jev": "rewrite",
+      "count": 5
+    }
+  ],
+  "attractiveness": {
+    "n": 356,
+    "mae": 8.669,
+    "rmse": 9.373,
+    "bias": -6.983,
+    "spearman": 0.2022,
+    "pearson": 0.4237,
+    "exact_agreement": 0.0169,
+    "within_5": 0.1938,
+    "within_10": 0.6657
+  },
+  "high_risk_miss_rate": null,
+  "high_risk_recall": null,
+  "compliant_false_positive_rate": 0.0,
+  "compliant_specificity": 1.0,
+  "support": {
+    "compliant": 356,
+    "absolute_claim": 0,
+    "efficacy_or_medical_claim": 0,
+    "price_misleading": 0,
+    "missing_ai_disclosure": 0,
+    "off_topic": 0
+  },
+  "gold": 356,
+  "results": 356,
+  "matched": 356,
+  "coverage": 1.0,
+  "unmatched_gold": 0,
+  "invalid_results": 0
+}

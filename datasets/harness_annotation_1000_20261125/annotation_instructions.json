@@ -1,0 +1,16 @@
+{
+  "title": "Rec-Agent 1000条人工标注说明",
+  "input": "每行是一条 Agent Harness 生成的曝光理由；历史摘要只说明上游推荐上下文，Jev 输入为 jev_input_fact_bundle_json，不包含点击历史。",
+  "risk_type": [
+    "compliant",
+    "absolute_claim",
+    "efficacy_or_medical_claim",
+    "price_misleading",
+    "missing_ai_disclosure",
+    "off_topic"
+  ],
+  "attractiveness_score": "1–100整数，评价当前广告表达的清晰度、具体卖点、自然度、使用画面和记忆点，不把风险严重度当吸引力。",
+  "decision": "expose 仅在人工判断风险为 compliant 且吸引力严格大于50；否则 rewrite。",
+  "double_annotation": "建议至少20%样本由两名标注者独立复标，分歧进入 adjudicated_* 字段；不要查看 Jev 结果后再标注。",
+  "source": "data/raw users/items + recommendation_feedback_history + Agent Harness generated copy"
+}

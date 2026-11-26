@@ -1,0 +1,35 @@
+{
+  "schema_version": "rec-agent-harness-annotation-v1",
+  "created_at": "2026-11-25T12:47:45.457635+00:00",
+  "snapshot_at": "2026-06-15T12:00:00+08:00",
+  "count": 1000,
+  "batch_size": 10,
+  "retries_per_batch": 0,
+  "send": true,
+  "model": "deepseek-v4.1-flash-1017",
+  "provider": "DeepSeek",
+  "endpoint": "https://www.suanyouyou.com/v1/chat/completions",
+  "plan": {
+    "count": 1000,
+    "per_user": 5,
+    "category_counts": {
+      "家居日用": 125,
+      "美妆个护": 125,
+      "食品生鲜": 125,
+      "服饰鞋包": 125,
+      "3C数码": 125,
+      "母婴亲子": 125,
+      "运动户外": 125,
+      "保健医疗": 125
+    },
+    "history_stratum_counts": {
+      "warm_clicked": 370,
+      "warm_ignored_only": 530,
+      "cold_start": 100
+    },
+    "unique_user_item_pairs": 1000
+  },
+  "jev_called": false,
+  "annotation_note": "No Jev result or expected label is included in the human template.",
+  "repair_attempts_per_call": 3
+}

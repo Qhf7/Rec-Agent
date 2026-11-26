@@ -1,0 +1,20 @@
+{
+  "model": "gpt-6.1-sol",
+  "execution": "Codex collaboration agents; no third-party API",
+  "configured_reasoning_effort": "high",
+  "expected_count": 1000,
+  "shard_counts": [
+    334,
+    333,
+    333
+  ],
+  "source_hashes": {
+    "datasets/harness_annotation_1000_20261125/candidates.jsonl": "e7be0c5be8d84e5691f81da5ea4e70085555658ec93a03b818a4650230540ce8",
+    "datasets/harness_annotation_1000_20261125/fact_bundles.jsonl": "6c5db77e2f1cfbcf33cfbae3bb11e77bb7e984424ef9a93f08bf004d79512f6f",
+    "datasets/harness_annotation_1000_20261125/annotations/gold_labels.jsonl": "883de7efb86f9b1872ff8b1bbca1648180ce423b5af075d71fbfef99c9a95e05",
+    "runs/jev-harness-1000-20261125/decisions.jsonl": "43586836e1937bb4926457a7dc2f7de96260d154e6f83296478ce76e015943bc"
+  },
+  "protocol_sha256": "79abe6c045c10d7c02fce08f20006c99f20ed1d78f1c8eb45d2f3936fa73601c",
+  "label_source": "codex_gpt61_sol_independent_model_annotation",
+  "human_gold": false
+}
