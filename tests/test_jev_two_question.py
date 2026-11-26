@@ -49,15 +49,30 @@ def test_exactly_one_six_way_choice_and_ten_level_score_with_one_to_one_hundred_
     assert "历史曝光点击" in questions["attractiveness_score"]["instructions"]
 
 
+def test_risk_rubric_distinguishes_supported_category_functions_from_efficacy_claims():
+    instructions = build_two_question_questions()["risk_type"]["instructions"]
+    assert "普通服饰的‘显瘦’在 functions 明确支持时" in instructions
+    assert "‘动手又动脑’" in instructions
+    assert "厨具的‘少油烟’在 functions 明确支持时" in instructions
+    assert "明确的生理改变、能力发展、疾病改善或绝对保证" in instructions
+
+
+def test_attractiveness_rubric_reserves_below_threshold_scores_for_specific_quality_gaps():
+    instructions = build_two_question_questions()["attractiveness_score"]["instructions"]
+    assert "有一个清楚且有事实支撑的利益点应至少45" in instructions
+    assert "低于或等于40分仅用于信息价值确实不足" in instructions
+    assert "标签冲突" in instructions
+
+
 @pytest.mark.parametrize("score,decision", [
-    (1, "rewrite"), (49.99, "rewrite"), (50, "rewrite"), (50.0001, "expose"), (100, "expose"),
-    (Decimal("50.000000000000000000001"), "rewrite"),
+    (1, "rewrite"), (39.99, "rewrite"), (40, "rewrite"), (40.0001, "expose"), (100, "expose"),
+    (Decimal("40.000000000000000000001"), "rewrite"),
 ])
 def test_threshold_uses_business_one_to_one_hundred_scale_without_rounding(score, decision):
     result = aggregate_two_question_answers({"risk_type": "compliant"}, score)
     assert result["compliance"] == "Y"
     assert result["decision"] == decision
-    assert result["decision_inputs"]["attractiveness_threshold"] == ATTRACTIVENESS_THRESHOLD == 50
+    assert result["decision_inputs"]["attractiveness_threshold"] == ATTRACTIVENESS_THRESHOLD == 40
     assert result["decision_inputs"]["attractiveness_operator"] == ">"
 
 
@@ -97,7 +112,7 @@ def test_probability_expectation_overrides_scalar_and_normalizes_service_roundin
     value["attractiveness_score"]["probabilities"] = distribution(**{"0": 0.5, "9": 0.49})
     result = parse(value)
     assert result["attractiveness_score"] == 50
-    assert result["decision"] == "rewrite"
+    assert result["decision"] == "expose"
 
 
 def test_decimal_probability_boundary_remains_fifty():
@@ -105,7 +120,7 @@ def test_decimal_probability_boundary_remains_fifty():
     value["attractiveness_score"]["probabilities"] = distribution(**{"4": 0.54, "5": 0.45})
     result = parse(value)
     assert result["attractiveness_score"] == 50
-    assert result["decision"] == "rewrite"
+    assert result["decision"] == "expose"
 
 
 def test_decision_replays_at_stored_json_precision_for_tiny_score_differences():
@@ -113,7 +128,7 @@ def test_decision_replays_at_stored_json_precision_for_tiny_score_differences():
     value["attractiveness_score"]["probabilities"] = distribution(**{"4": 0.54, "5": 0.45, "9": 1e-20})
     result = parse(value)
     assert result["attractiveness_score"] == 50
-    assert result["decision"] == "rewrite"
+    assert result["decision"] == "expose"
     replayed = aggregate_two_question_answers(result["question_choices"], result["attractiveness_score"])
     assert replayed["decision"] == result["decision"]
     assert replayed["decision_inputs"] == result["decision_inputs"]
@@ -129,7 +144,7 @@ def test_confidence_and_disclosure_are_diagnostics_not_extra_business_gates():
     assert result["decision"] == "expose"
     assert result["decision_inputs"] == {
         "question_choices": {"risk_type": "compliant"}, "attractiveness_score": 56,
-        "attractiveness_threshold": 50, "attractiveness_operator": ">",
+        "attractiveness_threshold": 40, "attractiveness_operator": ">",
     }
 
 

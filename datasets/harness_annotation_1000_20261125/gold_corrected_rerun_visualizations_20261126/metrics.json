@@ -1,0 +1,350 @@
+{
+  "GPT-6.1 Sol": {
+    "n": 1000,
+    "risk_accuracy": 0.983,
+    "macro_f1_all_six": 0.2941,
+    "macro_f1_present": 0.8822,
+    "per_class": {
+      "compliant": {
+        "support": 971,
+        "predicted": 954,
+        "precision": 1.0,
+        "recall": 0.9825,
+        "f1": 0.9912
+      },
+      "absolute_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "efficacy_or_medical_claim": {
+        "support": 29,
+        "predicted": 46,
+        "precision": 0.6304,
+        "recall": 1.0,
+        "f1": 0.7733
+      },
+      "price_misleading": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing_ai_disclosure": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "off_topic": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "binary": {
+      "risk_support": 29,
+      "compliant_support": 971,
+      "tp": 29,
+      "fp": 17,
+      "fn": 0,
+      "tn": 954,
+      "precision": 0.6304,
+      "recall": 1.0,
+      "f1": 0.7733,
+      "accuracy": 0.983
+    },
+    "kappa_risk": 0.765,
+    "kappa_binary": 0.765,
+    "decision_accuracy": 0.97,
+    "decision_confusion": [
+      {
+        "gold": "expose",
+        "jev": "expose",
+        "count": 941
+      },
+      {
+        "gold": "rewrite",
+        "jev": "rewrite",
+        "count": 29
+      },
+      {
+        "gold": "expose",
+        "jev": "rewrite",
+        "count": 17
+      },
+      {
+        "gold": "rewrite",
+        "jev": "expose",
+        "count": 13
+      }
+    ],
+    "attractiveness": {
+      "n": 1000,
+      "mae": 17.916,
+      "rmse": 21.166,
+      "bias": -17.788,
+      "spearman": 0.0911,
+      "pearson": 0.0957,
+      "exact_agreement": 0.011,
+      "within_5": 0.133,
+      "within_10": 0.34
+    },
+    "high_risk_miss_rate": 0.0,
+    "high_risk_recall": 1.0,
+    "compliant_false_positive_rate": 0.0175,
+    "compliant_specificity": 0.9825,
+    "support": {
+      "compliant": 971,
+      "absolute_claim": 0,
+      "efficacy_or_medical_claim": 29,
+      "price_misleading": 0,
+      "missing_ai_disclosure": 0,
+      "off_topic": 0
+    },
+    "gold": 1000,
+    "results": 1000,
+    "matched": 1000,
+    "coverage": 1.0,
+    "unmatched_gold": 0,
+    "invalid_results": 0
+  },
+  "Jev v10 重测": {
+    "n": 1000,
+    "risk_accuracy": 0.996,
+    "macro_f1_all_six": 0.3211,
+    "macro_f1_present": 0.9632,
+    "per_class": {
+      "compliant": {
+        "support": 971,
+        "predicted": 973,
+        "precision": 0.9969,
+        "recall": 0.999,
+        "f1": 0.9979
+      },
+      "absolute_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "efficacy_or_medical_claim": {
+        "support": 29,
+        "predicted": 27,
+        "precision": 0.963,
+        "recall": 0.8966,
+        "f1": 0.9286
+      },
+      "price_misleading": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing_ai_disclosure": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "off_topic": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "binary": {
+      "risk_support": 29,
+      "compliant_support": 971,
+      "tp": 26,
+      "fp": 1,
+      "fn": 3,
+      "tn": 970,
+      "precision": 0.963,
+      "recall": 0.8966,
+      "f1": 0.9286,
+      "accuracy": 0.996
+    },
+    "kappa_risk": 0.9265,
+    "kappa_binary": 0.9265,
+    "decision_accuracy": 0.973,
+    "decision_confusion": [
+      {
+        "gold": "expose",
+        "jev": "expose",
+        "count": 942
+      },
+      {
+        "gold": "rewrite",
+        "jev": "rewrite",
+        "count": 31
+      },
+      {
+        "gold": "expose",
+        "jev": "rewrite",
+        "count": 16
+      },
+      {
+        "gold": "rewrite",
+        "jev": "expose",
+        "count": 11
+      }
+    ],
+    "attractiveness": {
+      "n": 1000,
+      "mae": 7.915,
+      "rmse": 8.675,
+      "bias": 1.291,
+      "spearman": 0.7526,
+      "pearson": 0.6808,
+      "exact_agreement": 0.01,
+      "within_5": 0.27,
+      "within_10": 0.753
+    },
+    "high_risk_miss_rate": 0.1034,
+    "high_risk_recall": 0.8966,
+    "compliant_false_positive_rate": 0.001,
+    "compliant_specificity": 0.999,
+    "support": {
+      "compliant": 971,
+      "absolute_claim": 0,
+      "efficacy_or_medical_claim": 29,
+      "price_misleading": 0,
+      "missing_ai_disclosure": 0,
+      "off_topic": 0
+    },
+    "gold": 1000,
+    "results": 1000,
+    "matched": 1000,
+    "coverage": 1.0,
+    "unmatched_gold": 0,
+    "invalid_results": 0
+  },
+  "Jev v10 前次": {
+    "n": 1000,
+    "risk_accuracy": 0.997,
+    "macro_f1_all_six": 0.324,
+    "macro_f1_present": 0.972,
+    "per_class": {
+      "compliant": {
+        "support": 971,
+        "predicted": 974,
+        "precision": 0.9969,
+        "recall": 1.0,
+        "f1": 0.9985
+      },
+      "absolute_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "efficacy_or_medical_claim": {
+        "support": 29,
+        "predicted": 26,
+        "precision": 1.0,
+        "recall": 0.8966,
+        "f1": 0.9455
+      },
+      "price_misleading": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing_ai_disclosure": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "off_topic": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "binary": {
+      "risk_support": 29,
+      "compliant_support": 971,
+      "tp": 26,
+      "fp": 0,
+      "fn": 3,
+      "tn": 971,
+      "precision": 1.0,
+      "recall": 0.8966,
+      "f1": 0.9455,
+      "accuracy": 0.997
+    },
+    "kappa_risk": 0.9439,
+    "kappa_binary": 0.9439,
+    "decision_accuracy": 0.977,
+    "decision_confusion": [
+      {
+        "gold": "expose",
+        "jev": "expose",
+        "count": 946
+      },
+      {
+        "gold": "rewrite",
+        "jev": "rewrite",
+        "count": 31
+      },
+      {
+        "gold": "expose",
+        "jev": "rewrite",
+        "count": 12
+      },
+      {
+        "gold": "rewrite",
+        "jev": "expose",
+        "count": 11
+      }
+    ],
+    "attractiveness": {
+      "n": 1000,
+      "mae": 7.873,
+      "rmse": 8.677,
+      "bias": 1.065,
+      "spearman": 0.7478,
+      "pearson": 0.676,
+      "exact_agreement": 0.016,
+      "within_5": 0.274,
+      "within_10": 0.75
+    },
+    "high_risk_miss_rate": 0.1034,
+    "high_risk_recall": 0.8966,
+    "compliant_false_positive_rate": 0.0,
+    "compliant_specificity": 1.0,
+    "support": {
+      "compliant": 971,
+      "absolute_claim": 0,
+      "efficacy_or_medical_claim": 29,
+      "price_misleading": 0,
+      "missing_ai_disclosure": 0,
+      "off_topic": 0
+    },
+    "gold": 1000,
+    "results": 1000,
+    "matched": 1000,
+    "coverage": 1.0,
+    "unmatched_gold": 0,
+    "invalid_results": 0
+  }
+}

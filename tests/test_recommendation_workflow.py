@@ -340,8 +340,8 @@ def test_five_question_workflow_decides_from_frozen_answers(tmp_path, monkeypatc
 
 @pytest.mark.parametrize("risk_type,index,disclosure,expected_compliance,expected_decision", [
     ("compliant", 0, "unknown", "Y", "rewrite"),
-    ("compliant", 49 / 11, "unknown", "Y", "rewrite"),
-    ("compliant", 49 / 11 + .0001, "unknown", "Y", "expose"),
+    ("compliant", 39 / 11, "unknown", "Y", "rewrite"),
+    ("compliant", 39 / 11 + .0001, "unknown", "Y", "expose"),
     ("compliant", 9, "missing", "Y", "expose"),
     ("missing_ai_disclosure", 9, "missing", "N", "rewrite"),
     ("efficacy_or_medical_claim", 9, "visible", "N", "rewrite"),
@@ -357,8 +357,8 @@ def test_default_two_question_workflow_uses_only_model_risk_and_score(
     mock_http_response(monkeypatch, json.dumps({"model": "jev-1.14.0", "answers": answers}))
     report = _run_workflow(write_input(tmp_path), tmp_path / "two", live=True, ai_disclosure=disclosure)
     assert (report["decision_count"], report["error_count"], report["network_calls"]) == (1, 0, 1)
-    assert report["question_schema_version"] == "jev-questions-v4-two"
-    assert report["policy_version"] == "jev-two-policy-v1"
+    assert report["question_schema_version"] == "jev-questions-v10-two"
+    assert report["policy_version"] == "jev-two-policy-v2"
     request = read_jsonl(report["artifacts"]["jev_requests"])[0]["request"]
     assert set(request["questions"]) == {"risk_type", "attractiveness_score"}
     assert request["questions"] == json.loads(request["state"])["questions"]

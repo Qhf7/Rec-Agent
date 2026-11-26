@@ -81,7 +81,7 @@ def verify_call(adapter: JevAdapter, request: dict, raw: str, bundle: dict, save
     score = float(Decimal(1) + Decimal(11) * expected)
     require(abs(score - saved["attractiveness_score"]) < 1e-9, "score mapping differs")
     compliance = "Y" if saved["risk_type"] == "compliant" else "N"
-    decision = "expose" if compliance == "Y" and saved["attractiveness_score"] > 50 else "rewrite"
+    decision = "expose" if compliance == "Y" and saved["attractiveness_score"] > 40 else "rewrite"
     require(saved["compliance"] == compliance and saved["decision"] == decision, "disposition formula differs")
     return response.get("usage", {})
 
@@ -101,7 +101,7 @@ def describe(records: list[dict]) -> dict:
         "score_max": max(r["attractiveness_score"] for r in records),
         "risk_unanimous_cases": sum(len({r["risk_type"] for r in g}) == 1 for g in groups.values()),
         "decision_unanimous_cases": sum(len({r["decision"] for r in g}) == 1 for g in groups.values()),
-        "threshold_crossing_cases": sum(min(r["attractiveness_score"] for r in g) <= 50 < max(r["attractiveness_score"] for r in g) for g in groups.values()),
+        "threshold_crossing_cases": sum(min(r["attractiveness_score"] for r in g) <= 40 < max(r["attractiveness_score"] for r in g) for g in groups.values()),
         "mean_within_case_score_range": round(mean(ranges), 6), "max_within_case_score_range": round(max(ranges), 6),
     }
 
@@ -168,7 +168,7 @@ def summarize(base: Path) -> dict:
     summary = {source: describe([r for r in records if r["source"] == source]) for source in ("fresh_harness", "frozen_controls")}
     metadata = {"date": "2026-11-20", "schema_version": "jev-multiround-observations-v1",
                 "question_schema_version": TWO_QUESTION_SCHEMA_VERSION, "model": adapter.model,
-                "policy_version": "jev-two-policy-v1", "scenario_date": "2026-06-15",
+                "policy_version": "jev-two-policy-v2", "scenario_date": "2026-06-15",
                 "live_calls": len(records), "offline_reparsed_equal": replayed,
                 "request_contract_and_history_isolation_verified": len(records),
                 "score_mapping_and_disposition_verified": len(records),

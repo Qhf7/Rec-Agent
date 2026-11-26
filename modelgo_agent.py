@@ -111,12 +111,16 @@ class ModelGoAgent:
         model: str = DEFAULT_MODEL,
         timeout: float = 60.0,
         dry_run: bool = True,
+        repair_attempts: int = 1,
     ) -> None:
         self.api_key = api_key if api_key is not None else os.getenv("MODELGO_API_KEY")
         self.endpoint = endpoint
         self.model = model
         self.timeout = timeout
         self.dry_run = dry_run
+        if type(repair_attempts) is not int or repair_attempts < 0:
+            raise ValueError("repair_attempts must be a nonnegative integer")
+        self.repair_attempts = repair_attempts
 
     def build_payload(self, contexts: list[dict]) -> dict:
         _expected_pairs((row["user_id"], row["item_id"]) for row in contexts)
@@ -164,26 +168,43 @@ class ModelGoAgent:
             return {"dry_run": True, "request": payload}
         if not self.api_key:
             raise AgentConfigurationError("MODELGO_API_KEY is required when dry_run=False")
-        request = urllib.request.Request(
-            self.endpoint,
-            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout, context=build_ssl_context()) as response:
-                body = json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")
-            raise AgentResponseError(f"HTTP {exc.code}: {detail[:1000]}") from exc
-        except urllib.error.URLError as exc:
-            raise AgentResponseError(f"Agent request failed: {exc}") from exc
-        try:
-            content = body["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError) as exc:
-            raise AgentResponseError("ModelGo response missing choices[0].message.content") from exc
         expected = [(row["user_id"], row["item_id"]) for row in contexts]
-        return parse_agent_cards(content, expected)
+        last_error: Exception | None = None
+        for attempt in range(self.repair_attempts + 1):
+            if attempt:
+                payload = dict(payload)
+                payload["messages"] = list(payload["messages"]) + [{
+                    "role": "user",
+                    "content": (
+                        "上一次输出未通过严格契约校验。请重新检查每张卡：曝光理由不得出现任何数字、数量、尺寸、容量、型号或技术参数；"
+                        "禁止把商品标题中的四件套、三层、双层、68键、2.0m等数量词或参数写入理由；即使标题包含这些词，也必须省略，"
+                        "只从材质、功能和一般用途创作不含数字与数量词的短广告；"
+                        "evidence_fields 必须是对应 copy_brief 中的2–6个不同路径，至少包含一个 items. 路径；"
+                        "只输出一个完整严格JSON对象，不要解释、Markdown或代码围栏。"
+                    ),
+                }]
+                payload["temperature"] = 0.2
+            request = urllib.request.Request(
+                self.endpoint,
+                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {self.api_key}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout, context=build_ssl_context()) as response:
+                    body = json.loads(response.read().decode("utf-8"))
+                content = body["choices"][0]["message"]["content"]
+                return parse_agent_cards(content, expected)
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", "replace")
+                last_error = AgentResponseError(f"HTTP {exc.code}: {detail[:1000]}")
+            except urllib.error.URLError as exc:
+                last_error = AgentResponseError(f"Agent request failed: {exc}")
+            except (KeyError, IndexError, TypeError) as exc:
+                last_error = AgentResponseError("ModelGo response missing choices[0].message.content")
+            except AgentResponseError as exc:
+                last_error = exc
+        raise last_error or AgentResponseError("Agent request failed")

@@ -116,7 +116,7 @@ def _finish(output: Path, manifest: dict, decisions: list[dict], errors: list[di
              "| " + " | ".join(columns) + " |", "| " + " | ".join("---" for _ in columns) + " |"]
     for row in results:
         table.append("| " + " | ".join(str(row[key] if row[key] is not None else "—").replace("|", "\\|").replace("\n", " ") for key in columns) + " |")
-    table.extend(["", "曝光条件：risk_type=compliant 且吸引力严格大于 50；否则 rewrite。",
+    table.extend(["", "曝光条件：risk_type=compliant 且吸引力严格大于 40；否则 rewrite。",
                   "没有人工金标；计数仅描述模型行为和协议执行，不代表准确率、点击率或上线效果。", ""])
     (output / "results.md").write_text("\n".join(table), encoding="utf-8")
     eligible = [rows for rows in repeated.values() if manifest["repeats"] >= 2 and len(rows) == manifest["repeats"]]

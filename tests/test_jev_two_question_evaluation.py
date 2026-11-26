@@ -82,7 +82,7 @@ def test_live_replays_across_processes_and_rejects_changed_requests_and_response
                    "attractiveness_score": {"score": 5, "confidence": .7}}
         if identifier == "r_two_h01":
             # Service rounding sums to .99. After normalization the expected
-            # API index is 49/11, mapping exactly to business score 50.
+            # API index is 49/11, mapping exactly to business score 50. The active exposure gate is strictly above 40.
             distribution = {str(level): 0 for level in range(10)}
             distribution.update({"4": .54, "5": .45})
             answers["attractiveness_score"]["probabilities"] = distribution
@@ -92,10 +92,10 @@ def test_live_replays_across_processes_and_rejects_changed_requests_and_response
     first = run_evaluation(output, live=True, workers=2)
     assert first["planned_calls"] == first["network_calls"] == first["http_response_count"] == 13
     assert first["successful_decision_count"] == 12 and first["error_count"] == 1
-    assert first["decision_counts"] == {"expose": 9, "rewrite": 3}
+    assert first["decision_counts"] == {"expose": 10, "rewrite": 2}
     result = json.loads((output / "results.json").read_text(encoding="utf-8"))["results"]
     handband = next(row for row in result if row["run_id"] == "h01__r1")
-    assert (handband["attractiveness_score"], handband["compliance"], handband["decision"]) == (50, "Y", "rewrite")
+    assert (handband["attractiveness_score"], handband["compliance"], handband["decision"]) == (50, "Y", "expose")
     assert all(key not in path.read_text(encoding="utf-8-sig") for path in output.iterdir())
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", lambda *_a, **_k: pytest.fail("replay called network"))
     replay = tmp_path / "replay"

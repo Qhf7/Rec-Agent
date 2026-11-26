@@ -105,7 +105,7 @@ def load_records(path: Path) -> tuple[list[dict], dict]:
         if type(score) not in (int, float) or not math.isfinite(score) or not 1 <= score <= 100:
             raise ValueError("attractiveness_score must be finite in [1, 100]")
         compliance = "Y" if row["risk_type"] == "compliant" else "N"
-        decision = "expose" if compliance == "Y" and score > 50 else "rewrite"
+        decision = "expose" if compliance == "Y" and score > 40 else "rewrite"
         if row["compliance"] != compliance or row["decision"] != decision:
             raise ValueError("record disposition does not match the two-question rule")
         identity = (row["source"], row["round_id"], row["case_id"], row["repeat"])
@@ -249,7 +249,7 @@ def stability_chart(records: list[dict], output: Path, source: str) -> list[str]
     ax.set_ylim(len(groups) - 0.5, -0.6)
     ax.set_yticks(range(len(groups)), [_row_label(rows, source) for rows in groups])
     ax.tick_params(axis="y", length=0, pad=12, labelsize=10)
-    ax.set_xlabel("吸引力分（1–100；仅合规 Y 且严格 > 50 才曝光）", labelpad=12)
+    ax.set_xlabel("吸引力分（1–100；仅合规 Y 且严格 > 40 才曝光）", labelpad=12)
     ax.grid(axis="x", color="#E5EBF1", linewidth=0.8)
     _clean_axes(ax)
     ax.spines["left"].set_visible(False)

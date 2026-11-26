@@ -58,7 +58,7 @@ python3 scripts/run_recommendation_workflow.py \
 | `visible` | 已确认展示包含 AI 披露 |
 | `missing` | 已确认展示缺少 AI 披露 |
 
-每条推荐对应一次 Jev 请求，使用 `jev-questions-v4-two` 协议。风险为 `compliant` 时合规状态为 `Y`；仅合规 `Y` 且吸引力严格大于 50 时输出 `expose`，其余为 `rewrite`。详细题目、选项与评分标准见[审核协议](JEV_QUESTIONS.md)。
+每条推荐对应一次 Jev 请求，使用 `jev-questions-v10-two` 协议。风险为 `compliant` 时合规状态为 `Y`；仅合规 `Y` 且吸引力严格大于 40 时输出 `expose`，其余为 `rewrite`。详细题目、选项与评分标准见[审核协议](JEV_QUESTIONS.md)。
 
 未知用户的空推荐正常结束，无需调用 Jev。接口或解析失败单独记录为错误，命令存在失败项时退出码为 `1`。
 

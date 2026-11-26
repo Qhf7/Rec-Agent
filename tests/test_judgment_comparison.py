@@ -28,7 +28,7 @@ def test_two_questions_use_unchanged_fact_state_and_model_settings():
     assert set(jev["questions"]) == {"risk_type", "attractiveness_score"}
     assert other["reasoning_effort"] == "max" and other["thinking"] == {"type": "enabled"}
     result = parse_judgment(configs()[0], answer(4), tasks[0]["fact_bundle"])
-    assert result["attractiveness_score"] == 45 and result["decision"] == "rewrite"
+    assert result["attractiveness_score"] == 45 and result["decision"] == "expose"
     result = parse_judgment(configs()[0], answer(5), tasks[0]["fact_bundle"])
     assert result["attractiveness_score"] == 56 and result["decision"] == "expose"
 

@@ -33,7 +33,7 @@ def manager(tmp_path):
     result.pool.shutdown(wait=True)
 
 
-@pytest.mark.parametrize("user_id,expected", [("u_0001", (2, 1)), ("u_0199", (3, 0)), ("u_0007", (3, 0))])
+@pytest.mark.parametrize("user_id,expected", [("u_0001", (3, 0)), ("u_0199", (3, 0)), ("u_0007", (3, 0))])
 def test_saved_real_examples_preserve_audit_without_calls(manager, user_id, expected, monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: pytest.fail("sample must not call network"))
     saved = next(s for s in manager.samples() if s["user_id"] == user_id)

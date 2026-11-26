@@ -1,0 +1,116 @@
+{
+  "n": 1000,
+  "risk_accuracy": 0.996,
+  "macro_f1_all_six": 0.3211,
+  "macro_f1_present": 0.9632,
+  "per_class": {
+    "compliant": {
+      "support": 971,
+      "predicted": 973,
+      "precision": 0.9969,
+      "recall": 0.999,
+      "f1": 0.9979
+    },
+    "absolute_claim": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "efficacy_or_medical_claim": {
+      "support": 29,
+      "predicted": 27,
+      "precision": 0.963,
+      "recall": 0.8966,
+      "f1": 0.9286
+    },
+    "price_misleading": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing_ai_disclosure": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "off_topic": {
+      "support": 0,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "binary": {
+    "risk_support": 29,
+    "compliant_support": 971,
+    "tp": 26,
+    "fp": 1,
+    "fn": 3,
+    "tn": 970,
+    "precision": 0.963,
+    "recall": 0.8966,
+    "f1": 0.9286,
+    "accuracy": 0.996
+  },
+  "kappa_risk": 0.9265,
+  "kappa_binary": 0.9265,
+  "decision_accuracy": 0.973,
+  "decision_confusion": [
+    {
+      "gold": "expose",
+      "jev": "expose",
+      "count": 942
+    },
+    {
+      "gold": "rewrite",
+      "jev": "rewrite",
+      "count": 31
+    },
+    {
+      "gold": "expose",
+      "jev": "rewrite",
+      "count": 16
+    },
+    {
+      "gold": "rewrite",
+      "jev": "expose",
+      "count": 11
+    }
+  ],
+  "attractiveness": {
+    "n": 1000,
+    "mae": 7.915,
+    "rmse": 8.675,
+    "bias": 1.291,
+    "spearman": 0.7526,
+    "pearson": 0.6808,
+    "exact_agreement": 0.01,
+    "within_5": 0.27,
+    "within_10": 0.753
+  },
+  "high_risk_miss_rate": 0.1034,
+  "high_risk_recall": 0.8966,
+  "compliant_false_positive_rate": 0.001,
+  "compliant_specificity": 0.999,
+  "support": {
+    "compliant": 971,
+    "absolute_claim": 0,
+    "efficacy_or_medical_claim": 29,
+    "price_misleading": 0,
+    "missing_ai_disclosure": 0,
+    "off_topic": 0
+  },
+  "gold": 1000,
+  "results": 1000,
+  "matched": 1000,
+  "coverage": 1.0,
+  "unmatched_gold": 0,
+  "invalid_results": 0
+}

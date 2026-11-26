@@ -8,7 +8,7 @@
 | Model | `jev-1.14.0` |
 | Authorization | `Bearer $MODELGO_API_KEY` |
 | Content-Type | `application/json` |
-| 问题协议 | `jev-questions-v4-two` |
+| 问题协议 | `jev-questions-v10-two` |
 
 ## 请求预览
 

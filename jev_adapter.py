@@ -26,7 +26,11 @@ DEFAULT_MODEL = "jev-1.14.0"
 DEFAULT_SCORE_NAME = "jev-compliance-v1"
 ATTRACTIVENESS_SCORE_NAME = "jev-attractiveness-v1"
 FIVE_QUESTION_PROTOCOLS = {FIVE_QUESTION_PREVIOUS_SCHEMA_VERSION, FIVE_QUESTION_SCHEMA_VERSION}
-AGGREGATED_PROTOCOLS = FIVE_QUESTION_PROTOCOLS | {TWO_QUESTION_SCHEMA_VERSION}
+HISTORICAL_TWO_QUESTION_PROTOCOLS = {
+    "jev-questions-v4-two", "jev-questions-v5-two", "jev-questions-v6-two", "jev-questions-v7-two",
+    "jev-questions-v8-two",
+}
+AGGREGATED_PROTOCOLS = FIVE_QUESTION_PROTOCOLS | HISTORICAL_TWO_QUESTION_PROTOCOLS | {TWO_QUESTION_SCHEMA_VERSION}
 DECISIONS = {"expose", "rewrite", "human_review", "block"}
 RISK_TYPES = {
     "compliant",
@@ -85,7 +89,8 @@ def build_ssl_context() -> ssl.SSLContext:
 
 def validate_decision(result: dict) -> dict:
     five_question = result.get("protocol_completeness") in FIVE_QUESTION_PROTOCOLS
-    two_question = result.get("protocol_completeness") == TWO_QUESTION_SCHEMA_VERSION
+    # Keep historical two-question records readable after rubric-only revisions.
+    two_question = result.get("protocol_completeness") in HISTORICAL_TWO_QUESTION_PROTOCOLS | {TWO_QUESTION_SCHEMA_VERSION}
     required = REQUIRED_FIELDS - {"judge_score"} if five_question or two_question else REQUIRED_FIELDS
     missing = required - set(result)
     if missing:

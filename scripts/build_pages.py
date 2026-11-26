@@ -29,7 +29,7 @@ def build(output: Path) -> dict:
     for sample in samples:
         for card in sample["recommendations"]:
             audit = card["jev_audit"]
-            expected = "expose" if audit["risk_type"] == "compliant" and audit["attractiveness_score"] > 50 else "rewrite"
+            expected = "expose" if audit["risk_type"] == "compliant" and audit["attractiveness_score"] > 40 else "rewrite"
             if audit["decision"] != expected:
                 raise ValueError("saved audit does not match the current disposition contract")
     output.mkdir(parents=True, exist_ok=True)

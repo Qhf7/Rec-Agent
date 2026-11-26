@@ -1,6 +1,6 @@
 # Jev 输入与输出契约
 
-Rec-Agent 生成商品推荐与曝光理由，独立工作流从规范数据重建事实包，再调用 Jev。每条推荐使用 `jev-questions-v4-two` 协议回答风险分型与吸引力两题。
+Rec-Agent 生成商品推荐与曝光理由，独立工作流从规范数据重建事实包，再调用 Jev。每条推荐使用 `jev-questions-v10-two` 协议回答风险分型与吸引力两题。
 
 ## 请求结构
 
@@ -44,11 +44,11 @@ state
 
 Jev 返回 `risk_type` 六选一及 `attractiveness_score` 等级分，并提供每题置信度及可用的等级概率。模型评分索引 `0…9` 映射到业务分 `1…100`；计算方法见[题目与评分标准](JEV_QUESTIONS.md)。
 
-规则 `jev-two-policy-v1` 使用两题答案汇总：
+规则 `jev-two-policy-v2` 使用两题答案汇总：
 
 ```text
 compliance = Y  当 risk_type = compliant；否则为 N
-decision = expose  当 compliance = Y 且 attractiveness_score > 50；否则为 rewrite
+decision = expose  当 compliance = Y 且 attractiveness_score > 40；否则为 rewrite
 ```
 
 最终处置只使用模型风险选项与吸引力分数。每题置信度、披露配置和事实覆盖状态保留为信息字段，披露缺失由模型在风险题中判断。

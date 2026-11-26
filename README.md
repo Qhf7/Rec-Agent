@@ -82,7 +82,7 @@ python3 scripts/run_recommendation_workflow.py \
 | :--- | :--- |
 | 风险分型 | 合规、绝对化宣称、功效或医疗宣称、价格误导、缺少 AI 披露、偏离主题 |
 | 吸引力 | 1–100 分 |
-| 最终处置 | 合规且吸引力 **> 50** → `expose`；其余 → `rewrite` |
+| 最终处置 | 合规且吸引力 **> 40** → `expose`；其余 → `rewrite` |
 
 Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。用户曝光点击历史用于推荐 Agent 选品，具体输入字段见[Jev 输入与输出协议](docs/JEV_JUDGMENT_PROTOCOL.md)。
 
@@ -94,6 +94,7 @@ Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。�
 | [独立工作流](docs/STANDALONE_WORKFLOW.md) | 导入推荐结果、调用 Jev 与导出 |
 | [桌面 Harness 预设](rec-agent-preset/README.md) | 安装预设、输入用户 ID 与输出格式 |
 | [Jev 问题与标准](docs/JEV_QUESTIONS.md) | 风险选项、吸引力评分与处置规则 |
+| [人工金标准复测与可视化](datasets/harness_annotation_1000_20261125/GOLD_STANDARD_RECORRECTION_AND_RERUN_2026-11-26.md) | 1,000 条人工校订金标准、Jev 重测指标与图表 |
 | [数据说明](data/README.md) | 用户、商品、场景与反馈数据契约 |
 | [贡献指南](CONTRIBUTING.md) | 本地开发与提交约定 |
 

@@ -122,7 +122,7 @@
         profile: null, history: null, recommendations: [], summary: null, events: [], error: null,
         recommendation_model: 'deepseek-v4.1-flash-1017', jev_model: 'jev-1.14.0',
         scenario_date: index.scenario_date || '2026-06-15',
-        question_schema_version: 'jev-questions-v4-two', policy_version: 'jev-two-policy-v1',
+        question_schema_version: 'jev-questions-v10-two', policy_version: 'jev-two-policy-v2',
         network_calls: {recommendation: 0, jev: 0}, recorded_at: sample?.recorded_at || null,
       };
       runs.set(run.id, run);
@@ -169,7 +169,7 @@
         recommendation_model: 'deepseek-v4.1-flash-1017', recommendation_provider: '已录制桌面 Harness', jev_model: 'jev-1.14.0',
         user_count: index.user_count ?? index.user_ids.length, item_count: index.item_count ?? 200,
         scenario_date: index.scenario_date || '2026-06-15',
-        question_schema_version: 'jev-questions-v4-two', policy_version: 'jev-two-policy-v1',
+        question_schema_version: 'jev-questions-v10-two', policy_version: 'jev-two-policy-v2',
         credentials: {recommendation_configured: false, jev_configured: false},
         sample_users: fixtures.samples.map(s => ({user_id: s.user_id, city: s.profile.city, life_stage: s.profile.life_stage, history_status: s.history.history_status})),
       };

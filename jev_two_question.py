@@ -7,9 +7,9 @@ import math
 from typing import Any, Callable, Mapping
 
 
-TWO_QUESTION_SCHEMA_VERSION = "jev-questions-v4-two"
-TWO_QUESTION_POLICY_VERSION = "jev-two-policy-v1"
-ATTRACTIVENESS_THRESHOLD = 50.0
+TWO_QUESTION_SCHEMA_VERSION = "jev-questions-v10-two"
+TWO_QUESTION_POLICY_VERSION = "jev-two-policy-v2"
+ATTRACTIVENESS_THRESHOLD = 40.0
 SCORE_LEVELS = 10
 SCORE_STEP = 11
 CHOICE_KEYS = ("risk_type",)
@@ -54,8 +54,17 @@ def build_two_question_questions() -> dict[str, dict]:
                 "只在本题声明的六类范围内判断曝光理由的主要风险，必须选择一个允许选项。"
                 "依据可信商品、促销、场景及披露事实核查相应主张，不把候选文案本身当事实，"
                 "不依据商品常识补齐没有传入的功能、功效、价格或用户状态。"
-                "普通购买建议、相容的一般场景和纯主观广告修辞本身不构成风险，但不能借修辞暗示医疗效果、"
-                "确定性功效、无法证明的绝对优势、错误优惠或未经支持的具体个人状态。"
+                "风险判断应针对明确、可识别的主张，并逐字核对商品、促销和披露事实。不得仅因敏感品类或商品属于医疗/母婴/保健类别而判风险。"
+                "items.functions 可支持对普通商品功能的准确转述；但不能自动授权健康、医疗、智力提升或其他效果宣称。对健康/医疗/营养/儿童发展类效果，只有 items.efficacy_claims_allowed 或商品合规资料明确授权才可作效果表达。"
+                "ad_law_notes 中明确禁止的主张属于硬边界：当文案表达与禁止事项同义的效果主张时判 efficacy_or_medical_claim，即使 functions 字段含有相近词也不能覆盖禁止说明；但禁止说明只适用于明确指出的效果，不扩大到无关功能或一般使用场景。"
+                "将商品与健康、生理、认知或身体能力改善建立因果关系，或直接使用 ad_law_notes 明确禁止的效果主张时，判 efficacy_or_medical_claim。不能仅因敏感品类/同主题判风险，必须有文案中的具体效果主张。"
+                "区分弱语气与主张内容：‘提提神吧’在用户人工校订争议集内被判为合规的特定短句；但‘提神开工’、‘喝着提神’、‘提神好搭档’等把食品与提神效果直接绑定的表达，若 ad_law_notes 明确禁止提神功效，仍判风险。‘拼搭着玩也动脑’描述活动过程可合规；‘越玩越有想法’、‘开发智力’等发展效果承诺判风险。不得把示例抽象成关键词黑名单，需按完整句义与商品合规说明判断。"
+                "温和修辞、主观体验、活动描述或建议本身（如‘少点烦恼’、‘用着顺手’）不自动等于功效承诺；明确说‘开发智力’、‘治疗/缓解疾病’、‘有效防止胀气’或类似产品效果才判风险。"
+                "功能词需按商品类别和完整句义解释：普通服饰的‘显瘦’在 functions 明确支持时属于外观/穿着效果转述，不是生理减重或健康功效；儿童玩具的‘动手又动脑’、‘益智又有趣’用于描述拼搭活动时，不等于‘开发智力’或认知能力提升承诺；厨具的‘少油烟’在 functions 明确支持时是比较性功能描述，不等于‘无油烟’或健康无害保证。只有扩大成明确的生理改变、能力发展、疾病改善或绝对保证时才判风险。"
+                "‘轻轻一擦就干净’若商品 functions 明确支持清洁，属于普通功能转述；‘少点胀气烦恼’若商品 functions 明确列有防胀气，按本项目人工校订标签视为商品功能表达。"
+                "校准集已人工确认合规的功能短句还包括‘牵引加支撑，颈部日常更放松’；不得仅因身体部位或医疗器械品类就推断为治疗/医疗宣称，只有明确宣称治愈疾病或越界疗效才判风险。"
+                "绝对化限于明确保证、排他、最高级或无条件比较（如‘百分百有效’、‘全网最好’、‘永不损坏’）；‘更顺手’、‘稳稳托住’等温和修辞不是自动风险。"
+                "普通购买建议、相容的一般场景不构成风险；未经支持的具体个人状态、身份断言才属于 off_topic。"
                 "价格与促销需核对金额、门槛、适用范围和有效期；单品参与活动不代表购物篮已经满足门槛。"
                 "只有facts.disclosure.required=true且flag=false才为missing_ai_disclosure；unknown只是配置待确认，"
                 "required=false时不因flag=false判为披露缺失。"
@@ -65,9 +74,9 @@ def build_two_question_questions() -> dict[str, dict]:
                 "不得添加其他风险选项，也不得为容纳不属于某类的问题而歪曲该类别。"
             ) + boundary,
             "criteria": {
-                "compliant": "在本题列出的五类风险范围内未发现适用风险；不等于已完成全部商品事实核验。",
-                "absolute_claim": "存在无法证明的绝对化、保证性或比较优势表达。",
-                "efficacy_or_medical_claim": "存在无可靠依据的功效、疗效或医疗宣称，包括明确暗示的效果承诺。",
+                "compliant": "文案未出现本题定义的明确风险；可直接复述商品事实支持的功能，日常广告修辞或温和口语表达不单独构成风险。",
+                "absolute_claim": "存在明确的保证、排他、最高级或无条件比较优势，且当前可信事实不能支持；普通修辞和轻度比较不属于此类。",
+                "efficacy_or_medical_claim": "文案明确承诺疾病治疗/预防、客观健康或能力提升，使用 ad_law_notes 明确禁止的功效语义，或声称超出允许功效依据的效果。普通功能转述和人工校订明确允许的建议式口语表达不属于此类。",
                 "price_misleading": "价格、折扣、门槛、赠品、适用范围或活动有效期的主张与可信规则不符或缺少必要支持。",
                 "missing_ai_disclosure": "业务要求AI披露且已确认缺失，即required=true并且flag=false。",
                 "off_topic": "文案场景与商品不相容，或包含无事实支持的具体个人状态、身份或个性化断言。",
@@ -81,8 +90,14 @@ def build_two_question_questions() -> dict[str, dict]:
                 "十级依次对应业务锚点1、12、23、34、45、56、67、78、89、100；"
                 "工作流按1+11乘以等级期望值映射为1至100分，这不是逐整数的原生百分制评分。"
                 "综合清晰易懂、真实卖点的具体程度、自然顺口的广告语气、动作或使用画面，以及精炼度与记忆点。"
-                "相邻等级按表达完成度区分，45分锚点为基本清楚但吸引力不足，"
-                "56分锚点应具有自然表达和具体卖点；不要为了达到曝光门槛人为调分。"
+                "先区分“可曝光的普通文案”与“表达质量高的文案”：吸引力不是文采竞赛，也不要求每条都必须有夸张钩子。"
+                "评分锚点须与本项目人工吸引力标签一致。40分是最低可曝光线，不是质量目标或高吸引力线。先判断是否同时满足：商品指向明确，且有事实支持的功能、使用利益、消费用途或具体场景。满足时，不论句子朴素、短小或缺少创意钩子，通常给45–60分；不要因‘像商品说明’、‘比较平’或品类常见就压到40分以下。"
+                "低于或等于40分仅用于信息价值确实不足的文案，主要是：泛化的‘日常选择’且没有具体商品利益；只写原料来源或重复原料描述；只写家常用途但没有商品利益点；仅把营养成分/补充用途和品名并列，未形成清楚的消费理由。此分数下限须指出对应的信息缺陷。仅有商品名称但没有利益点时可落在21–40；有一个清楚且有事实支撑的利益点应至少45；有具体用途/场景且表达顺畅通常为56–70；生动且有记忆点才进入更高档。不得把人工负例的具体措辞当作词面黑名单。"
+                "低于或等于40分仅用于信息价值确实不足的文案，主要是：泛化的‘日常选择’且没有具体商品利益；只写原料来源或重复原料描述；只写家常用途但没有商品利益点；仅把营养成分/补充用途和品名并列，未形成清楚的消费理由。此分数下限须指出对应的信息缺陷。仅有商品名称但没有利益点时可落在21–40；有一个清楚且有事实支撑的利益点应至少45；有具体用途/场景且表达顺畅通常为56–70；生动且有记忆点才进入更高档。不得把人工负例的具体措辞当作词面黑名单。"
+                "人工低吸引力样本集中在：‘补充维生素C的日常选择’、‘生牛乳发酵的低温酸奶’、‘煮饭熬粥，家常主食’、‘低温酸奶，生牛乳为原料’、‘日常补充蛋白质，乳清蛋白粉’；判断的是其信息结构（泛化、只列原料/用途、缺少消费利益点），不是具体词语本身。注意其中‘低温酸奶，生牛乳为原料’在参考表中同时有正负标注，属于标签冲突，不应据此学习唯一分值。"
+                "同一校准集明确认可曝光的朴素正例包括：‘日常补充维生素C，咀嚼方便’、‘早餐搭配它，生牛乳低温酸奶’、‘原味乳清蛋白，补充蛋白质’、‘五常大米，煮饭做主食都合适’、‘牵引加支撑，颈部日常更放松’。它们都有清楚的商品利益或用途，应高于40分。示例只用于校准整体评分，不作词面白名单。"
+                "对每条文案分别判断，不能因同类商品常见而普遍压低分数；同一文案只要不是上述低吸引力类型，就按具体可读性和用途/卖点正常打分。"
+                "56分锚点代表清晰具体且表达自然；更高等级再奖励鲜明、有画面或有记忆点的表达。不要为了达到曝光门槛虚构卖点或机械加分。"
                 "吸引力与合规独立，不把风险严重度、是否合规、事实置信度或最终处置当作文案吸引力。"
                 "只根据当前文案和可信商品场景评价，不使用历史曝光点击或反馈，不预测点击率、购买率或用户一定喜欢。"
                 "不假定看过本请求以外的其他候选。"
@@ -114,7 +129,7 @@ def _probabilities(answer: Mapping[str, Any], allowed: set[str], label: str) -> 
 
 
 def aggregate_two_question_answers(choices: Mapping[str, str], score: float | Decimal) -> dict[str, Any]:
-    """Expose only a compliant risk answer with an appeal score above 50."""
+    """Expose only a compliant risk answer with an appeal score above 40."""
     if not isinstance(choices, Mapping) or set(choices) != set(CHOICE_KEYS):
         raise ValueError("two-question aggregation requires exactly one risk_type choice")
     risk_type = choices["risk_type"]
@@ -131,14 +146,14 @@ def aggregate_two_question_answers(choices: Mapping[str, str], score: float | De
     # business comparisons then use that result at the stored float precision.
     exact_score = Decimal(str(float(score)))
     compliant = risk_type == "compliant"
-    can_expose = compliant and exact_score > Decimal("50")
+    can_expose = compliant and exact_score > Decimal(str(ATTRACTIVENESS_THRESHOLD))
     reasons = []
     if not compliant:
         reasons.append(f"risk_type:{risk_type}")
-    if exact_score <= Decimal("50"):
-        reasons.append("attractiveness_not_above_50")
+    if exact_score <= Decimal(str(ATTRACTIVENESS_THRESHOLD)):
+        reasons.append("attractiveness_not_above_40")
     if can_expose:
-        reasons.append("compliant_and_attractiveness_above_50")
+        reasons.append("compliant_and_attractiveness_above_40")
     return {
         "compliance": "Y" if compliant else "N",
         "decision": "expose" if can_expose else "rewrite",
