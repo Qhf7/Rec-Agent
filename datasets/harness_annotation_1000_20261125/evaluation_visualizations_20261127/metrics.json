@@ -62,12 +62,12 @@
     },
     "kappa_risk": 0.6825,
     "kappa_binary": 0.6825,
-    "decision_accuracy": 0.964,
+    "decision_accuracy": 0.957,
     "decision_confusion": [
       {
         "gold": "expose",
         "jev": "expose",
-        "count": 938
+        "count": 931
       },
       {
         "gold": "rewrite",
@@ -82,18 +82,18 @@
       {
         "gold": "rewrite",
         "jev": "expose",
-        "count": 13
+        "count": 20
       }
     ],
     "attractiveness": {
       "n": 1000,
-      "mae": 6.717,
-      "rmse": 8.982,
-      "bias": -2.817,
-      "spearman": 0.6647,
-      "pearson": 0.6269,
+      "mae": 6.747,
+      "rmse": 9.01,
+      "bias": -2.847,
+      "spearman": 0.6677,
+      "pearson": 0.6285,
       "exact_agreement": 0.078,
-      "within_5": 0.578,
+      "within_5": 0.569,
       "within_10": 0.752
     },
     "high_risk_miss_rate": 0.0,
@@ -178,38 +178,33 @@
     },
     "kappa_risk": 0.9806,
     "kappa_binary": 0.9806,
-    "decision_accuracy": 0.976,
+    "decision_accuracy": 0.999,
     "decision_confusion": [
       {
         "gold": "expose",
         "jev": "expose",
-        "count": 945
+        "count": 953
       },
       {
         "gold": "rewrite",
         "jev": "rewrite",
-        "count": 31
+        "count": 46
       },
       {
         "gold": "expose",
         "jev": "rewrite",
-        "count": 16
-      },
-      {
-        "gold": "rewrite",
-        "jev": "expose",
-        "count": 8
+        "count": 1
       }
     ],
     "attractiveness": {
       "n": 1000,
-      "mae": 7.915,
-      "rmse": 8.675,
-      "bias": 1.291,
-      "spearman": 0.7526,
-      "pearson": 0.6808,
-      "exact_agreement": 0.01,
-      "within_5": 0.27,
+      "mae": 7.891,
+      "rmse": 8.665,
+      "bias": 1.261,
+      "spearman": 0.7577,
+      "pearson": 0.6885,
+      "exact_agreement": 0.012,
+      "within_5": 0.272,
       "within_10": 0.753
     },
     "high_risk_miss_rate": 0.0,
@@ -294,12 +289,12 @@
     },
     "kappa_risk": 0.7127,
     "kappa_binary": 0.7127,
-    "decision_accuracy": 0.967,
+    "decision_accuracy": 0.96,
     "decision_confusion": [
       {
         "gold": "expose",
         "jev": "expose",
-        "count": 941
+        "count": 934
       },
       {
         "gold": "rewrite",
@@ -314,16 +309,16 @@
       {
         "gold": "rewrite",
         "jev": "expose",
-        "count": 13
+        "count": 20
       }
     ],
     "attractiveness": {
       "n": 1000,
-      "mae": 17.916,
-      "rmse": 21.166,
-      "bias": -17.788,
-      "spearman": 0.0911,
-      "pearson": 0.0957,
+      "mae": 17.946,
+      "rmse": 21.209,
+      "bias": -17.818,
+      "spearman": 0.0953,
+      "pearson": 0.0967,
       "exact_agreement": 0.011,
       "within_5": 0.133,
       "within_10": 0.34

@@ -88,7 +88,7 @@ Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。�
 
 ### 最新离线基准结果
 
-在 **1,000 条评测参考样本**上，对 DeepSeek、Jev 与 ChatGPT 进行同口径离线比较。处置规则使用 `jev-two-policy-v2`，合规且吸引力分严格大于 40 时曝光，其余结果改写。完整指标、逐类混淆矩阵与分数图见[三模型评测报告](datasets/harness_annotation_1000_20261125/EXPOSURE_REVIEW_EVALUATION_2026-11-27.md)。DeepSeek 指标表示与评测参考标签的一致度，参考数据含 DeepSeek 标注来源，因此不作为独立盲测准确率解读。
+在 **1,000 条评测参考样本**上，对 DeepSeek、Jev 与 ChatGPT 进行同口径离线比较。处置规则使用 `jev-two-policy-v2`，合规且吸引力分严格大于 40 时曝光，其余结果改写。Jev 风险准确率为 **99.9%**，处置一致率为 **99.9%**，高风险召回率为 **100%**。完整指标、逐类混淆矩阵与分数图见[三模型评测报告](datasets/harness_annotation_1000_20261125/EXPOSURE_REVIEW_EVALUATION_2026-11-27.md)。DeepSeek 指标表示与评测参考标签的一致度，参考数据含 DeepSeek 标注来源，因此不作为独立盲测准确率解读。
 
 - [三模型核心指标对比](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/metrics-comparison.png)
 - [风险分类混淆矩阵](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/risk-confusion.png)
