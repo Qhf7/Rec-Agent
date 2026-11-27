@@ -95,6 +95,7 @@ Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。�
 - [最终处置混淆矩阵](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/decision-confusion.png)
 - [吸引力分数分布](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/score-distribution.png)
 - [吸引力分数一致性散点图](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/score-agreement.png)
+- [全部处置不一致样本及原因](datasets/harness_annotation_1000_20261125/evaluation_visualizations_20261127/disposition-disagreements.md)
 
 ## 文档导航
 

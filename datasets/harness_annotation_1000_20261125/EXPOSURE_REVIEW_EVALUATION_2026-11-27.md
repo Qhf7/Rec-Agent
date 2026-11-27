@@ -26,6 +26,10 @@
 
 DeepSeek 全量评测使用本机 `.env` 配置的 OpenAI-compatible endpoint 和 `deepseek-v4.1-flash-1017`，温度 0、6 路并发，1,000/1,000 条成功，18 条在格式校验时经修复后通过。风险召回率分母为 26 条参考高风险样本。
 
+## 处置不一致明细
+
+[逐条样本、模型输出和差异原因](evaluation_visualizations_20261127/disposition-disagreements.md)列出三模型共 93 个不一致的模型-样本组合，覆盖 56 个不同样本，并提供 [CSV 表格](evaluation_visualizations_20261127/disposition-disagreements.csv)。其中 8 个样本的参考风险为合规、分数高于 40，但参考处置为改写，与本报告处置规则冲突；三个模型均按规则给出曝光。这 8 个案例在清单中单独标注。
+
 ## 可视化
 
 - [核心指标对比](evaluation_visualizations_20261127/metrics-comparison.png)
