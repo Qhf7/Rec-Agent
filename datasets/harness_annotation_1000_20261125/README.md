@@ -64,6 +64,6 @@ python3 scripts/score_jev_against_annotation.py \
 
 报告六类混淆与 Macro-F1、合规二分类 P/R/F1、Cohen's κ、吸引力 MAE/RMSE/Spearman、处置准确率、高风险漏放率与合规误伤率。
 
-### 当前校订结果
+### 三模型评测
 
-最新金标准已纳入 2026-11-27 用户人工修正。3 条儿童积木文案被确认属于合理合规宣传，标签统一为 `compliant`、处置为 `expose`，修正记录见 `annotations/user_manual_overrides_2026-11-27.jsonl`。在同一批 1,000 条 Jev 决策上重新评分后，风险准确率为 **99.9%**，高风险召回率为 **100%**，高风险漏放率为 **0%**，合规误伤率为 **0.1%**，最终处置一致率为 **97.6%**。完整报告和图表见 [JEV_USER_CORRECTED_RERUN_2026-11-27.md](JEV_USER_CORRECTED_RERUN_2026-11-27.md) 与 `user_corrected_visualizations_20261127/`。
+评测参考集包含 **1,000 条曝光理由**，风险标签、吸引力分数与最终处置按 `reason_id` 与模型输出逐条对齐。最新结果比较 DeepSeek、Jev 与 ChatGPT，评测标准、指标表及图表见[三模型评测报告](EXPOSURE_REVIEW_EVALUATION_2026-11-27.md)。

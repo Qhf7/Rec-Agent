@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score model outputs against the corrected gold labels and render charts.
+"""Score model outputs against reference labels and render charts.
 
 This script is intentionally separate from the Jev protocol.  It reads the
 reference labels and already-recorded model results, aligns them by
@@ -343,7 +343,7 @@ def metrics_chart(all_metrics: dict[str, dict[str, Any]], output: Path) -> None:
     ax_main.set_xticks(x, names, rotation=20, ha="right")
     ax_main.set_ylim(0, 108)
     ax_main.set_ylabel("百分比（%）")
-    ax_main.set_title("基于新金标准的核心指标", loc="left", weight="bold")
+    ax_main.set_title("风险识别与处置表现", loc="left", weight="bold")
     ax_main.grid(axis="y", color="#E8EDF2")
     ax_main.legend(frameon=False, ncols=2, loc="upper center", bbox_to_anchor=(0.5, 1.18))
     _clean_axes(ax_main)
@@ -364,8 +364,8 @@ def metrics_chart(all_metrics: dict[str, dict[str, Any]], output: Path) -> None:
     ax_error.grid(axis="y", color="#E8EDF2")
     ax_error.legend(frameon=False, loc="upper left")
     _clean_axes(ax_error)
-    fig.suptitle("曝光审核评测 · 修订后金标准", x=0.05, ha="left", fontsize=19, weight="bold", y=0.99)
-    fig.text(0.05, 0.01, "核心指标以匹配到的 reason_id 为分母；空风险类别不计入“出现类 Macro-F1”。", fontsize=9, color="#66788A")
+    fig.suptitle("曝光审核评测 · 模型对比", x=0.05, ha="left", fontsize=19, weight="bold", y=0.99)
+    fig.text(0.05, 0.01, "指标以成功匹配的 reason_id 为分母；空风险类别不计入“出现类 Macro-F1”。", fontsize=9, color="#66788A")
     fig.tight_layout(rect=(0, 0.04, 1, 0.9), w_pad=3.0)
     _save(fig, output, "metrics-comparison")
 
@@ -389,14 +389,14 @@ def decision_confusion_chart(all_metrics: dict[str, dict[str, Any]], output: Pat
         ax.set_yticks(range(2), [DECISION_LABELS[d] for d in DECISIONS])
         ax.set_xlabel("预测")
         if index == 0:
-            ax.set_ylabel("金标准")
+            ax.set_ylabel("评测参考")
         accuracy = all_metrics[name].get("decision_accuracy")
         accuracy_label = f"{accuracy:.1%}" if accuracy is not None else "—"
         ax.set_title(f"{name}\n准确率 {accuracy_label}", fontsize=11, weight="bold")
         ax.tick_params(length=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
-    fig.suptitle("最终处置混淆矩阵（格内为计数 / 金标准行占比）", x=0.04, ha="left", fontsize=17, weight="bold", y=1.03)
+    fig.suptitle("最终处置混淆矩阵（格内为计数 / 参考行占比）", x=0.04, ha="left", fontsize=17, weight="bold", y=1.03)
     fig.tight_layout()
     _save(fig, output, "decision-confusion")
 
@@ -432,12 +432,12 @@ def risk_confusion_chart(all_rows: dict[str, list[dict[str, Any]]], all_metrics:
         ax.set_yticks(range(len(classes)), labels)
         ax.set_xlabel("预测")
         if index == 0:
-            ax.set_ylabel("金标准")
+            ax.set_ylabel("评测参考")
         ax.set_title(f"{name}\n风险准确率 {all_metrics[name]['risk_accuracy']:.1%}", fontsize=11, weight="bold")
         ax.tick_params(length=0)
         for spine in ax.spines.values():
             spine.set_visible(False)
-    fig.suptitle("风险类型混淆矩阵（仅显示金标准或预测中出现的类别）", x=0.04, ha="left", fontsize=17, weight="bold", y=1.03)
+    fig.suptitle("风险类型混淆矩阵（仅显示参考或预测中出现的类别）", x=0.04, ha="left", fontsize=17, weight="bold", y=1.03)
     fig.tight_layout()
     _save(fig, output, "risk-confusion")
 
@@ -449,7 +449,7 @@ def score_distribution_chart(gold: Mapping[str, Mapping[str, Any]], all_rows: di
     # Cover the complete protocol range so a future low-score cohort is not
     # silently dropped from the histogram.
     bins = np.arange(1, 102, 3)
-    ax_hist.hist(gold_scores, bins=bins, density=True, histtype="step", linewidth=2.6, color="#111827", label=f"金标准（均值 {np.mean(gold_scores):.1f}）")
+    ax_hist.hist(gold_scores, bins=bins, density=True, histtype="step", linewidth=2.6, color="#111827", label=f"评测参考（均值 {np.mean(gold_scores):.1f}）")
     for index, name in enumerate(names):
         scores = [row["pred_attractiveness_score"] for row in all_rows[name] if row["pred_attractiveness_score"] is not None]
         if not scores:
@@ -464,7 +464,7 @@ def score_distribution_chart(gold: Mapping[str, Mapping[str, Any]], all_rows: di
     _clean_axes(ax_hist)
 
     box_values = [gold_scores]
-    box_labels = ["金标准"]
+    box_labels = ["评测参考"]
     box_colors = ["#111827"]
     for index, name in enumerate(names):
         scores = [row["pred_attractiveness_score"] for row in all_rows[name] if row["pred_attractiveness_score"] is not None]
@@ -487,10 +487,44 @@ def score_distribution_chart(gold: Mapping[str, Mapping[str, Any]], all_rows: di
     ax_box.tick_params(axis="x", rotation=25)
     ax_box.grid(axis="y", color="#E8EDF2")
     _clean_axes(ax_box)
-    fig.suptitle("吸引力评分对比 · 金标准与模型输出", x=0.05, ha="left", fontsize=19, weight="bold", y=0.99)
-    fig.text(0.05, 0.01, "直方图使用同一组 3 分宽 bins；金标准来自修订后的 annotations/gold_labels.jsonl。", fontsize=9, color="#66788A")
+    fig.suptitle("吸引力评分分布对比", x=0.05, ha="left", fontsize=19, weight="bold", y=0.99)
+    fig.text(0.05, 0.01, "直方图使用相同的 3 分宽 bins；虚线为严格大于 40 分的曝光门槛。", fontsize=9, color="#66788A")
     fig.tight_layout(rect=(0, 0.04, 1, 0.9), w_pad=3.0)
     _save(fig, output, "score-distribution")
+
+
+def score_agreement_chart(all_rows: dict[str, list[dict[str, Any]]], all_metrics: dict[str, dict[str, Any]], output: Path) -> None:
+    names = list(all_rows)
+    fig, axes = plt.subplots(1, len(names), figsize=(4.1 * len(names), 4.0), squeeze=False)
+    for index, name in enumerate(names):
+        ax = axes[0][index]
+        pairs = [
+            (row["attractiveness_score"], row["pred_attractiveness_score"])
+            for row in all_rows[name]
+            if row["pred_attractiveness_score"] is not None
+        ]
+        reference_scores = [pair[0] for pair in pairs]
+        model_scores = [pair[1] for pair in pairs]
+        ax.scatter(reference_scores, model_scores, s=14, alpha=0.36, color=MODEL_COLORS[index % len(MODEL_COLORS)], edgecolors="none")
+        ax.plot([1, 100], [1, 100], color="#64748B", linestyle=(0, (4, 3)), linewidth=1.2)
+        attraction = all_metrics[name].get("attractiveness", {})
+        mae = attraction.get("mae")
+        spearman = attraction.get("spearman")
+        mae_label = f"{mae:.2f}" if mae is not None else "—"
+        spearman_label = f"{spearman:.3f}" if spearman is not None else "—"
+        ax.text(0.04, 0.96, f"n={len(pairs)}\nMAE={mae_label}\nSpearman={spearman_label}", transform=ax.transAxes, va="top", fontsize=9, color=INK)
+        ax.set_xlim(1, 100)
+        ax.set_ylim(1, 100)
+        ax.set_aspect("equal", adjustable="box")
+        ax.set_xlabel("参考吸引力分数")
+        if index == 0:
+            ax.set_ylabel("模型吸引力分数")
+        ax.set_title(name, fontsize=11, weight="bold")
+        ax.grid(color="#E8EDF2", linewidth=0.8)
+        _clean_axes(ax)
+    fig.suptitle("吸引力分数一致性", x=0.04, ha="left", fontsize=17, weight="bold", y=1.03)
+    fig.tight_layout()
+    _save(fig, output, "score-agreement")
 
 
 def render_report(gold_path: Path, model_paths: dict[str, Path], metrics: dict[str, dict[str, Any]], output: Path) -> None:
@@ -502,11 +536,12 @@ def render_report(gold_path: Path, model_paths: dict[str, Path], metrics: dict[s
 
     gold = next(iter(metrics.values()))["gold"]
     lines = [
-        "# 修订后金标准 · 曝光审核可视化",
+        "# 1,000 条曝光审核三模型评测",
         "",
-        f"- 金标准：`{display_path(gold_path)}`；样本数：{gold}。",
-        "- 所有结果按 `reason_id` 对齐；处置规则为 `risk_type=compliant` 且吸引力分数严格大于 40 才曝光。",
-        "- 六类风险中，当前金标准只有 `compliant` 与 `efficacy_or_medical_claim` 有非零支持度；图表中的风险混淆矩阵只显示出现类别。",
+        f"- 评测参考规模：{gold} 条。三方输出按 `reason_id` 对齐，成功匹配数见下表。",
+        "- 评测标准：风险分型为六选一，吸引力分数为 1–100；`risk_type=compliant` 且分数严格大于 40 时判为 `expose`，其他情况判为 `rewrite`。",
+        "- 参考数据中 `compliant` 与 `efficacy_or_medical_claim` 两类有非零样本，其余类别没有正样本。风险混淆图显示预测或参考中出现的类别。",
+        "- DeepSeek 指标表示与本参考数据的一致度。参考标签中包含 DeepSeek 标注结果，因此该数值不代表独立盲测准确率。",
         "",
         "## 指标对比",
         "",
@@ -519,7 +554,7 @@ def render_report(gold_path: Path, model_paths: dict[str, Path], metrics: dict[s
         lines.append(
             f"| {name} | {item['matched']} | {pct('risk_accuracy')} | {pct('macro_f1_present')} | {pct('high_risk_recall')} | {pct('high_risk_miss_rate')} | {pct('compliant_false_positive_rate')} | {pct('decision_accuracy')} | {attraction.get('mae', '—')} | {attraction.get('spearman', '—')} |"
         )
-    lines += ["", "## 输出文件", "", "- `metrics-comparison.png/.svg`：核心指标与风险错误率。", "- `decision-confusion.png/.svg`：最终处置混淆矩阵，格内为计数 / 金标准行占比。", "- `risk-confusion.png/.svg`：风险类型混淆矩阵。", "- `score-distribution.png/.svg`：吸引力分数直方图与箱线图。", "", "## 输入来源", ""]
+    lines += ["", "## 可视化", "", "- `metrics-comparison.png/.svg`：风险识别、处置一致率及错误率对比。", "- `risk-confusion.png/.svg`：风险类别预测与参考标签的混淆矩阵。", "- `decision-confusion.png/.svg`：最终处置混淆矩阵，格内显示数量和参考行占比。", "- `score-distribution.png/.svg`：吸引力分数直方图与箱线图。", "- `score-agreement.png/.svg`：模型分数与参考分数散点图，含 MAE 和 Spearman。", "", "## 结果文件", ""]
     for name, path in model_paths.items():
         lines.append(f"- {name}: `{display_path(path)}`")
     (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -564,6 +599,7 @@ def main() -> None:
     decision_confusion_chart(all_metrics, output)
     risk_confusion_chart(all_rows, all_metrics, output)
     score_distribution_chart(gold, all_rows, output)
+    score_agreement_chart(all_rows, all_metrics, output)
     (output / "metrics.json").write_text(json.dumps(all_metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     render_report(gold_path, model_paths, all_metrics, output)
     print(json.dumps({"output_dir": str(output), "gold": len(gold), "models": list(model_paths), "metrics": all_metrics}, ensure_ascii=False, indent=2))

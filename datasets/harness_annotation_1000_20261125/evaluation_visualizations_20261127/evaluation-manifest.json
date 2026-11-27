@@ -1,0 +1,30 @@
+{
+  "evaluation_date": "2026-11-27",
+  "reference_count": 1000,
+  "reference_risk_support": {
+    "compliant": 974,
+    "efficacy_or_medical_claim": 26
+  },
+  "models": {
+    "DeepSeek": {
+      "model": "deepseek-v4.1-flash-1017",
+      "temperature": 0,
+      "workers": 6,
+      "successful": 1000,
+      "failed": 0,
+      "repaired": 18
+    },
+    "Jev": {
+      "model": "jev-1.14.0",
+      "protocol": "jev-questions-v10-two",
+      "decision_policy": "jev-two-policy-v2",
+      "source": "frozen decisions"
+    },
+    "ChatGPT": {
+      "model": "ChatGPT 6.1 Sol",
+      "source": "frozen labels"
+    }
+  },
+  "alignment_key": "reason_id",
+  "decision_rule": "compliant and attractiveness_score > 40 => expose, else rewrite"
+}

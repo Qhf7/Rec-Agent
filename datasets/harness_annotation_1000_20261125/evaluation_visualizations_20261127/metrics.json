@@ -1,16 +1,16 @@
 {
-  "GPT-6.1 Sol": {
+  "DeepSeek v4.1 Flash": {
     "n": 1000,
-    "risk_accuracy": 0.98,
-    "macro_f1_all_six": 0.2853,
-    "macro_f1_present": 0.8559,
+    "risk_accuracy": 0.977,
+    "macro_f1_all_six": 0.2802,
+    "macro_f1_present": 0.8407,
     "per_class": {
       "compliant": {
         "support": 974,
-        "predicted": 954,
+        "predicted": 951,
         "precision": 1.0,
-        "recall": 0.9795,
-        "f1": 0.9896
+        "recall": 0.9764,
+        "f1": 0.9881
       },
       "absolute_claim": {
         "support": 0,
@@ -21,10 +21,10 @@
       },
       "efficacy_or_medical_claim": {
         "support": 26,
-        "predicted": 46,
-        "precision": 0.5652,
+        "predicted": 49,
+        "precision": 0.5306,
         "recall": 1.0,
-        "f1": 0.7222
+        "f1": 0.6933
       },
       "price_misleading": {
         "support": 0,
@@ -52,22 +52,22 @@
       "risk_support": 26,
       "compliant_support": 974,
       "tp": 26,
-      "fp": 20,
+      "fp": 23,
       "fn": 0,
-      "tn": 954,
-      "precision": 0.5652,
+      "tn": 951,
+      "precision": 0.5306,
       "recall": 1.0,
-      "f1": 0.7222,
-      "accuracy": 0.98
+      "f1": 0.6933,
+      "accuracy": 0.977
     },
-    "kappa_risk": 0.7127,
-    "kappa_binary": 0.7127,
-    "decision_accuracy": 0.967,
+    "kappa_risk": 0.6825,
+    "kappa_binary": 0.6825,
+    "decision_accuracy": 0.964,
     "decision_confusion": [
       {
         "gold": "expose",
         "jev": "expose",
-        "count": 941
+        "count": 938
       },
       {
         "gold": "rewrite",
@@ -77,7 +77,7 @@
       {
         "gold": "expose",
         "jev": "rewrite",
-        "count": 20
+        "count": 23
       },
       {
         "gold": "rewrite",
@@ -87,19 +87,19 @@
     ],
     "attractiveness": {
       "n": 1000,
-      "mae": 17.916,
-      "rmse": 21.166,
-      "bias": -17.788,
-      "spearman": 0.0911,
-      "pearson": 0.0957,
-      "exact_agreement": 0.011,
-      "within_5": 0.133,
-      "within_10": 0.34
+      "mae": 6.717,
+      "rmse": 8.982,
+      "bias": -2.817,
+      "spearman": 0.6647,
+      "pearson": 0.6269,
+      "exact_agreement": 0.078,
+      "within_5": 0.578,
+      "within_10": 0.752
     },
     "high_risk_miss_rate": 0.0,
     "high_risk_recall": 1.0,
-    "compliant_false_positive_rate": 0.0205,
-    "compliant_specificity": 0.9795,
+    "compliant_false_positive_rate": 0.0236,
+    "compliant_specificity": 0.9764,
     "support": {
       "compliant": 974,
       "absolute_claim": 0,
@@ -115,7 +115,7 @@
     "unmatched_gold": 0,
     "invalid_results": 0
   },
-  "Jev v10 用户修正后重测": {
+  "Jev 1.14.0": {
     "n": 1000,
     "risk_accuracy": 0.999,
     "macro_f1_all_six": 0.3301,
@@ -216,6 +216,122 @@
     "high_risk_recall": 1.0,
     "compliant_false_positive_rate": 0.001,
     "compliant_specificity": 0.999,
+    "support": {
+      "compliant": 974,
+      "absolute_claim": 0,
+      "efficacy_or_medical_claim": 26,
+      "price_misleading": 0,
+      "missing_ai_disclosure": 0,
+      "off_topic": 0
+    },
+    "gold": 1000,
+    "results": 1000,
+    "matched": 1000,
+    "coverage": 1.0,
+    "unmatched_gold": 0,
+    "invalid_results": 0
+  },
+  "ChatGPT 6.1 Sol": {
+    "n": 1000,
+    "risk_accuracy": 0.98,
+    "macro_f1_all_six": 0.2853,
+    "macro_f1_present": 0.8559,
+    "per_class": {
+      "compliant": {
+        "support": 974,
+        "predicted": 954,
+        "precision": 1.0,
+        "recall": 0.9795,
+        "f1": 0.9896
+      },
+      "absolute_claim": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "efficacy_or_medical_claim": {
+        "support": 26,
+        "predicted": 46,
+        "precision": 0.5652,
+        "recall": 1.0,
+        "f1": 0.7222
+      },
+      "price_misleading": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing_ai_disclosure": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "off_topic": {
+        "support": 0,
+        "predicted": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "binary": {
+      "risk_support": 26,
+      "compliant_support": 974,
+      "tp": 26,
+      "fp": 20,
+      "fn": 0,
+      "tn": 954,
+      "precision": 0.5652,
+      "recall": 1.0,
+      "f1": 0.7222,
+      "accuracy": 0.98
+    },
+    "kappa_risk": 0.7127,
+    "kappa_binary": 0.7127,
+    "decision_accuracy": 0.967,
+    "decision_confusion": [
+      {
+        "gold": "expose",
+        "jev": "expose",
+        "count": 941
+      },
+      {
+        "gold": "rewrite",
+        "jev": "rewrite",
+        "count": 26
+      },
+      {
+        "gold": "expose",
+        "jev": "rewrite",
+        "count": 20
+      },
+      {
+        "gold": "rewrite",
+        "jev": "expose",
+        "count": 13
+      }
+    ],
+    "attractiveness": {
+      "n": 1000,
+      "mae": 17.916,
+      "rmse": 21.166,
+      "bias": -17.788,
+      "spearman": 0.0911,
+      "pearson": 0.0957,
+      "exact_agreement": 0.011,
+      "within_5": 0.133,
+      "within_10": 0.34
+    },
+    "high_risk_miss_rate": 0.0,
+    "high_risk_recall": 1.0,
+    "compliant_false_positive_rate": 0.0205,
+    "compliant_specificity": 0.9795,
     "support": {
       "compliant": 974,
       "absolute_claim": 0,
