@@ -12,6 +12,7 @@
 | `adjudicated.jsonl` | 双标风险类型分歧的第三模型仲裁记录 |
 | `gold_labels.jsonl` | 最终参考标签，一行一条，供评测脚本读取 |
 | `gold_labels.csv` | 同上，表格形式 |
+| `user_manual_overrides_2026-11-27.jsonl` | 2026-11-27 用户对 3 条儿童积木文案的合规性修正记录 |
 | `annotation_metrics.json` | 分布、一致性、筛查对照等机器可读指标 |
 | `human_spotcheck_sample.csv` | 50 条人工抽检表，人工列留空 |
 | `annotator1_promptv1_superseded.jsonl` | 首版提示词的 550 条标注，仅作审计留档，不进入最终标签 |

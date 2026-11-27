@@ -86,6 +86,16 @@ python3 scripts/run_recommendation_workflow.py \
 
 Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。用户曝光点击历史用于推荐 Agent 选品，具体输入字段见[Jev 输入与输出协议](docs/JEV_JUDGMENT_PROTOCOL.md)。
 
+### 最新离线基准结果
+
+在 1,000 条冻结曝光理由上，参考标签采用用户人工修正后的金标准，处置规则使用 `jev-two-policy-v2`。风险类型为 `compliant` 且吸引力严格大于 40 分时曝光，其余结果改写。当前 Jev 风险准确率为 **99.9%**，出现类 Macro-F1 为 **99.03%**，高风险召回率为 **100%**，高风险漏放率为 **0%**，合规误伤率为 **0.1%**，最终处置一致率为 **97.6%**。这是冻结数据上的离线复评结果，不能解释为线上 SLA 或生产收益。
+
+- [最新评测报告](datasets/harness_annotation_1000_20261125/JEV_USER_CORRECTED_RERUN_2026-11-27.md)
+- [核心指标对比图](datasets/harness_annotation_1000_20261125/user_corrected_visualizations_20261127/metrics-comparison.png)
+- [处置混淆矩阵](datasets/harness_annotation_1000_20261125/user_corrected_visualizations_20261127/decision-confusion.png)
+- [风险混淆矩阵](datasets/harness_annotation_1000_20261125/user_corrected_visualizations_20261127/risk-confusion.png)
+- [吸引力分数分布](datasets/harness_annotation_1000_20261125/user_corrected_visualizations_20261127/score-distribution.png)
+
 ## 文档导航
 
 | 文档 | 内容 |
@@ -94,7 +104,7 @@ Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。�
 | [独立工作流](docs/STANDALONE_WORKFLOW.md) | 导入推荐结果、调用 Jev 与导出 |
 | [桌面 Harness 预设](rec-agent-preset/README.md) | 安装预设、输入用户 ID 与输出格式 |
 | [Jev 问题与标准](docs/JEV_QUESTIONS.md) | 风险选项、吸引力评分与处置规则 |
-| [人工金标准复测与可视化](datasets/harness_annotation_1000_20261125/GOLD_STANDARD_RECORRECTION_AND_RERUN_2026-11-26.md) | 1,000 条人工校订金标准、Jev 重测指标与图表 |
+| [人工金标准复测与可视化](datasets/harness_annotation_1000_20261125/JEV_USER_CORRECTED_RERUN_2026-11-27.md) | 1,000 条用户修正金标准、Jev 重测指标与图表 |
 | [数据说明](data/README.md) | 用户、商品、场景与反馈数据契约 |
 | [贡献指南](CONTRIBUTING.md) | 本地开发与提交约定 |
 
