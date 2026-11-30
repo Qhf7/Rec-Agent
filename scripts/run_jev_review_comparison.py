@@ -246,9 +246,9 @@ def run_comparison(output_dir: str | Path, *, fixture_path: str | Path = FIXTURE
                                     disclosure_controls=disclosure_controls, model=model)
     if len(tasks) > max_calls:
         raise ValueError(f"planned calls {len(tasks)} exceed max_calls={max_calls}; no requests sent")
-    api_key = os.getenv("MODELGO_API_KEY") if live else None
+    api_key = os.getenv("JEV_API_KEY") if live else None
     if live and not api_key:
-        raise JevConfigurationError("MODELGO_API_KEY is required for --live")
+        raise JevConfigurationError("JEV_API_KEY is required for --live")
     manifest = {
         "schema_version": COMPARISON_SCHEMA, "mode": "live" if live else "prepare", "model": model,
         "fixture_path": str(fixture_path), "fixture_sha256": hashlib.sha256(fixture_path.read_bytes()).hexdigest(),

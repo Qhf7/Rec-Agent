@@ -7,7 +7,7 @@
         transport: stdio
         command: python3
         args:
-          - /Users/qiaohongfei/Desktop/实习/Jev曝光审核/mcp_server.py
-        cwd: /Users/qiaohongfei/Desktop/实习/Jev曝光审核
+          - /path/to/Rec-Agent/mcp_server.py
+        cwd: /path/to/Rec-Agent
         toolCallTimeoutMs: 60000
         failOnStartupError: false

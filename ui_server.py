@@ -13,7 +13,6 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
-import os
 from pathlib import Path
 import re
 import threading
@@ -26,9 +25,9 @@ import uuid
 
 from canonical_data import CANONICAL_SCHEMA_VERSION, load_canonical_items, load_canonical_users
 from fact_bundle import build_fact_bundle
-from jev_adapter import DEFAULT_MODEL as JEV_MODEL, JevAdapter, build_ssl_context, validate_decision
+from jev_adapter import DEFAULT_MODEL as DEFAULT_JEV_MODEL, JevAdapter, build_ssl_context, jev_settings, validate_decision
 from jev_two_question import TWO_QUESTION_SCHEMA_VERSION, TWO_QUESTION_POLICY_VERSION
-from modelgo_agent import AgentResponseError, parse_agent_cards
+from recommendation_client import AgentResponseError, parse_agent_cards, recommendation_settings
 from recommendation_copy import build_copy_brief, copy_generation_instructions
 from run_rule_baseline import load_lexicon
 from scripts.run_recommendation_workflow import canonicalize_recommendations, SCENARIO_DATE
@@ -70,14 +69,7 @@ def history_for(user_id: str) -> dict:
 
 
 def model_settings() -> dict:
-    direct = bool(os.getenv("DEEPSEEK_API_KEY"))
-    base = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
-    return {
-        "api_key": os.getenv("DEEPSEEK_API_KEY") if direct else os.getenv("MODELGO_API_KEY"),
-        "endpoint": base + "/chat/completions" if direct else "https://api.modelgo.ai/v1/chat/completions",
-        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat" if direct else "deepseek-v4-flash"),
-        "provider": "DeepSeek" if direct else "ModelGo",
-    }
+    return {**recommendation_settings(), "provider": "Chat Completions"}
 
 
 def shortlist(user: dict, history: dict, items: dict) -> list[dict]:
@@ -237,11 +229,12 @@ class RunManager:
     def config(self) -> dict:
         settings = model_settings()
         samples = self.samples()
-        return {"live_available": bool(settings["api_key"] and os.getenv("MODELGO_API_KEY")),
-                "recommendation_model": settings["model"], "recommendation_provider": settings["provider"], "jev_model": JEV_MODEL,
+        review = jev_settings()
+        return {"live_available": bool(settings["api_key"] and review["api_key"]),
+                "recommendation_model": settings["model"], "recommendation_provider": settings["provider"], "jev_model": review["model"],
                 "user_count": len(load_canonical_users()), "item_count": len(load_canonical_items()), "scenario_date": SCENARIO_DATE,
                 "question_schema_version": TWO_QUESTION_SCHEMA_VERSION, "policy_version": TWO_QUESTION_POLICY_VERSION,
-                "credentials": {"recommendation_configured": bool(settings["api_key"]), "jev_configured": bool(os.getenv("MODELGO_API_KEY"))},
+                "credentials": {"recommendation_configured": bool(settings["api_key"]), "jev_configured": bool(review["api_key"])},
                 "sample_users": [{"user_id": s["user_id"], "city": s.get("profile", {}).get("city", ""),
                                   "life_stage": s.get("profile", {}).get("life_stage", ""), "history_status": s.get("history", {}).get("history_status", "")} for s in samples]}
 
@@ -285,7 +278,7 @@ class RunManager:
         if mode == "sample" and known and user_id not in {s["user_id"] for s in self.samples()}:
             raise ValueError("该用户暂没有保存的实测示例，请选择示例用户或使用实时运行。")
         if mode == "live" and known and self.generator is None and not self.config()["live_available"]:
-            raise ValueError("实时运行需要在启动服务前配置推荐模型凭据和 MODELGO_API_KEY。")
+            raise ValueError("实时运行需要在启动服务前配置推荐模型凭据和 JEV_API_KEY。")
         with self.lock:
             active = sum(r["status"] in {"queued", "running"} for r in self.runs.values())
             if active >= 6:
@@ -299,7 +292,7 @@ class RunManager:
                 "source": "saved_real_evaluation" if mode == "sample" else "live_web_harness", "created_at": now(), "started_epoch": time.time(),
                 "finished_epoch": None, "finished_at": None, "profile": None, "history": None, "recommendations": [], "events": [], "summary": None, "error": None,
                 "recommendation_model": model_settings()["model"] if mode == "live" else "deepseek-v4.1-flash-1017",
-                "jev_model": JEV_MODEL, "scenario_date": SCENARIO_DATE, "question_schema_version": TWO_QUESTION_SCHEMA_VERSION,
+                "jev_model": jev_settings()["model"] if mode == "live" else DEFAULT_JEV_MODEL, "scenario_date": SCENARIO_DATE, "question_schema_version": TWO_QUESTION_SCHEMA_VERSION,
                 "policy_version": TWO_QUESTION_POLICY_VERSION, "network_calls": {"recommendation": 0, "jev": 0}}
             self.persist(identity)
         self.pool.submit(self.execute, identity)
@@ -469,7 +462,7 @@ def main():
     args = parser.parse_args()
     server = make_server(args.port)
     print(f"Rec-Agent UI: http://127.0.0.1:{server.server_port}", flush=True)
-    print("示例模式不调用模型；实时模式需配置 DEEPSEEK_API_KEY（或 MODELGO_API_KEY）及 MODELGO_API_KEY。", flush=True)
+    print("示例模式不调用模型；实时模式需配置 DEEPSEEK_API_KEY 和 JEV_API_KEY。", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

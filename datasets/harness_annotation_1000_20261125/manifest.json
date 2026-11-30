@@ -8,7 +8,6 @@
   "send": true,
   "model": "deepseek-v4.1-flash-1017",
   "provider": "DeepSeek",
-  "endpoint": "https://www.suanyouyou.com/v1/chat/completions",
   "plan": {
     "count": 1000,
     "per_user": 5,

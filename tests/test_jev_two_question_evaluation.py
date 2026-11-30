@@ -68,7 +68,7 @@ def test_prepare_is_exactly_two_questions_without_network_or_expected_labels(tmp
 
 def test_live_replays_across_processes_and_rejects_changed_requests_and_responses(tmp_path, monkeypatch):
     key = "mock-secret-to-redact"
-    monkeypatch.setenv("MODELGO_API_KEY", key)
+    monkeypatch.setenv("JEV_API_KEY", key)
     output = tmp_path / "live"
 
     def mock_urlopen(request, **_kwargs):
@@ -123,10 +123,10 @@ def test_live_replays_across_processes_and_rejects_changed_requests_and_response
 
 
 def test_guards_key_budget_overwrite_and_repeat_settings(tmp_path, monkeypatch):
-    monkeypatch.delenv("MODELGO_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", lambda *_a, **_k: pytest.fail("guard called network"))
     output = tmp_path / "output"
-    with pytest.raises(JevConfigurationError, match="MODELGO_API_KEY"):
+    with pytest.raises(JevConfigurationError, match="JEV_API_KEY"):
         run_evaluation(output, live=True)
     with pytest.raises(ValueError, match="exceed max_calls"):
         run_evaluation(output, max_calls=12)

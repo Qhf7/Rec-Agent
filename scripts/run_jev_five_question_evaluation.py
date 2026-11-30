@@ -210,9 +210,9 @@ def run_evaluation(output_dir: str | Path, *, fixture_path: str | Path = FIXTURE
     tasks, requests = prepare_tasks(fixture_path=fixture, repeats=repeats, model=model)
     if len(tasks) > max_calls:
         raise ValueError(f"planned calls {len(tasks)} exceed max_calls={max_calls}; no requests sent")
-    api_key = os.getenv("MODELGO_API_KEY") if live else None
+    api_key = os.getenv("JEV_API_KEY") if live else None
     if live and not api_key:
-        raise JevConfigurationError("MODELGO_API_KEY is required for --live")
+        raise JevConfigurationError("JEV_API_KEY is required for --live")
     manifest = {"schema_version": SCHEMA, "question_schema_version": VERSION, "model": model,
                 "mode": "live" if live else "prepare", "scenario_date": SCENARIO_DATE,
                 "fixture_sha256": hashlib.sha256(fixture.read_bytes()).hexdigest(),

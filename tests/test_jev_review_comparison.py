@@ -113,11 +113,11 @@ def test_preflight_rejects_invalid_settings_before_files_or_network(tmp_path, mo
 
 
 def test_live_without_key_and_existing_output_fail_before_network(tmp_path, monkeypatch):
-    monkeypatch.delenv("MODELGO_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", lambda *_a, **_k: pytest.fail("preflight called network"))
     fixture = _fixture(tmp_path)
     output = tmp_path / "output"
-    with pytest.raises(JevConfigurationError, match="MODELGO_API_KEY"):
+    with pytest.raises(JevConfigurationError, match="JEV_API_KEY"):
         run_comparison(output, fixture_path=fixture, live=True)
     assert not output.exists()
     output.mkdir()
@@ -150,7 +150,7 @@ def test_optional_regressions_and_disclosure_variants_make_172_frozen_tasks(tmp_
 def test_mocked_live_retains_raw_before_parser_and_reports_pair_stability(tmp_path, monkeypatch):
     fixture = _fixture(tmp_path)
     output = tmp_path / "live"
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-credential")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-credential")
     observed_raw = []
 
     def request(request, **_kwargs):
@@ -185,7 +185,7 @@ def test_mocked_live_retains_raw_before_parser_and_reports_pair_stability(tmp_pa
 
 @pytest.mark.parametrize("bad_answer", ["bad", [], {"choice": []}])
 def test_invalid_individual_answers_preserve_raw_and_finish_error_summary(tmp_path, monkeypatch, bad_answer):
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-credential")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-credential")
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", lambda request, **_k: _Response(_body(request, invalid_answer=bad_answer)))
     output = tmp_path / "malformed"
     summary = run_comparison(output, fixture_path=_fixture(tmp_path), repeats=1, live=True, workers=1)
@@ -199,7 +199,7 @@ def test_invalid_individual_answers_preserve_raw_and_finish_error_summary(tmp_pa
 
 
 def test_http_failure_is_recorded_without_fabricated_response_and_redacts_key(tmp_path, monkeypatch):
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-credential")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-credential")
 
     def fail(*_args, **_kwargs):
         raise urllib.error.URLError("network failed private-test-credential")
@@ -216,7 +216,7 @@ def test_http_failure_is_recorded_without_fabricated_response_and_redacts_key(tm
 
 
 def test_response_key_echo_is_redacted_without_changing_parse_input(tmp_path, monkeypatch):
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-credential")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-credential")
 
     def request(request, **_kwargs):
         payload = json.loads(_body(request))

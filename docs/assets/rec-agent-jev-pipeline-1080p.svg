@@ -146,7 +146,7 @@
     <circle cx="51" cy="54" r="4.8" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
   </g>
   <text x="564" y="196" class="h2">Rec-Agent 选品与文案生成</text>
-  <text x="564" y="220" class="monoSm">rec-agent-preset/cordis.patch.yml · modelgo_agent.py</text>
+  <text x="564" y="220" class="monoSm">cordis.patch.yml · recommendation_client.py</text>
   <text x="564" y="242" class="muted">输入: user_id 或 user_context (字段覆盖 CSV 快照)</text>
 
   <!-- Step 1: MCP Tools -->

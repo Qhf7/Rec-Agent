@@ -64,7 +64,7 @@ pip install -r requirements-mcp.txt
 python3 ui_server.py
 ```
 
-打开终端提示的地址，输入用户 ID 开始体验。示例模式可直接使用；实时模式的模型凭据与启动选项见[工作台使用指南](docs/WEB_UI.md)。
+打开终端提示的地址，输入用户 ID 开始体验。示例模式可直接使用。实时模式需要在本机配置推荐与审核服务。 [模型连接配置](jev_api_config.example.md)
 
 如需导入已有推荐 JSON，可使用独立工作流：
 
@@ -101,12 +101,13 @@ Jev 使用推荐理由及关联的商品、场景和披露信息进行判断。�
 
 | 文档 | 内容 |
 | :--- | :--- |
-| [工作台使用指南](docs/WEB_UI.md) | 启动、模型配置与在线部署 |
+| [工作台使用指南](docs/WEB_UI.md) | 启动、运行结果与在线部署 |
+| [模型连接配置](jev_api_config.example.md) | 推荐与审核 API、凭据和请求预览 |
 | [独立工作流](docs/STANDALONE_WORKFLOW.md) | 导入推荐结果、调用 Jev 与导出 |
 | [桌面 Harness 预设](rec-agent-preset/README.md) | 安装预设、输入用户 ID 与输出格式 |
 | [Jev 问题与标准](docs/JEV_QUESTIONS.md) | 风险选项、吸引力评分与处置规则 |
 | [1,000 条曝光审核评测与可视化](datasets/harness_annotation_1000_20261125/EXPOSURE_REVIEW_EVALUATION_2026-11-27.md) | DeepSeek、Jev 与 ChatGPT 同口径指标、评测标准及图表 |
-| [数据说明](data/README.md) | 用户、商品、场景与反馈数据契约 |
+| [数据说明](data/README.md) | 自有数据接入、用户与商品等数据契约 |
 | [贡献指南](CONTRIBUTING.md) | 本地开发与提交约定 |
 
 ## 项目结构
@@ -126,6 +127,6 @@ Rec-Agent/
 └── jev_adapter.py           # 独立 Jev 调用适配器
 ```
 
-技术栈：Python · MCP · DeepSeek / ModelGo API · Jev · JavaScript · HTML / CSS · GitHub Pages。
+技术栈：Python · MCP · OpenAI 兼容推荐 API · Jev · JavaScript · HTML / CSS · GitHub Pages。
 
 仓库中的用户、商品与点击反馈均为合成数据，适合演示、开发和研究。实际商品曝光、文案改写与点击回传可由业务系统接入。

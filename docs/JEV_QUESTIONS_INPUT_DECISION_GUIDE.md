@@ -16,4 +16,4 @@ Jev 在推荐生成完成后独立审核，每条推荐回答两题，工作流�
 | [题目与评分标准](JEV_QUESTIONS.md) | 六类风险边界、评分参考、10 档等级到 1–100 分的换算。 |
 | [输入与输出契约](JEV_JUDGMENT_PROTOCOL.md) | 实际输入白名单、数据范围、答卷及处置字段。 |
 | [独立工作流](STANDALONE_WORKFLOW.md) | 导入推荐、预览请求、调用模型与读取结果。 |
-| [API 配置](../jev_api_config.example.md) | 模型端点、凭据及调用命令。 |
+| [模型连接配置](../jev_api_config.example.md) | 模型端点、凭据及调用命令。 |

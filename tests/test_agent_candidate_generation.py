@@ -7,7 +7,7 @@ import generate_agent_candidates as generation
 from canonical_data import CANONICAL_SCHEMA_VERSION, load_canonical_items, load_canonical_users
 from fact_bundle import build_fact_bundle
 from jev_adapter import JevAdapter
-from modelgo_agent import AgentResponseError, ModelGoAgent
+from recommendation_client import AgentResponseError, CopyGenerationClient
 
 
 def _candidate(item_id="i_0006", reason_id="r_source_0001"):
@@ -43,7 +43,7 @@ def test_merge_uses_each_pair_and_replaces_stale_evidence_and_summary():
         assert row["agent_evidence_fields"] == row["evidence_fields"]
         assert row["exposure_reason"] == row["generated_reason"]
         assert row["agent_version"] == "rec-agent-v2"
-        assert row["generation_mode"] == "modelgo_llm_copy_v2"
+        assert row["generation_mode"] == "llm_copy_v2"
         assert "旧模板" not in row["context_summary"]
         assert "items.material=" in row["context_summary"]
 
@@ -82,7 +82,7 @@ def test_model_failure_is_reported_without_copying_template(tmp_path, monkeypatc
         def generate_batch(self, contexts):
             raise AgentResponseError("model unavailable")
 
-    monkeypatch.setattr(generation, "ModelGoAgent", FailingAgent)
+    monkeypatch.setattr(generation, "CopyGenerationClient", FailingAgent)
     natural, full, report_path, _ = _cli_paths(tmp_path, monkeypatch, ["--send"])
     with pytest.raises(SystemExit) as exc:
         generation.main()
@@ -107,7 +107,7 @@ def test_dry_run_only_writes_request_preview_and_report(tmp_path, monkeypatch):
 
 def test_contexts_do_not_pass_source_copy_to_the_model():
     context = generation.contexts_from_candidates([_candidate()])[0]
-    payload = ModelGoAgent(dry_run=True).build_payload([context])
+    payload = CopyGenerationClient(dry_run=True).build_payload([context])
     assert "旧模板" not in payload["messages"][1]["content"]
 
 
@@ -142,11 +142,11 @@ def test_model_response_enters_independent_review_with_new_evidence_and_same_sna
         requests.append(json.loads(request.data))
         return Response()
 
-    monkeypatch.setattr("modelgo_agent.urllib.request.urlopen", fake_urlopen)
+    monkeypatch.setattr("recommendation_client.urllib.request.urlopen", fake_urlopen)
     contexts = generation.contexts_from_candidates([base])
     expected_time = {"scenario_date": "2026-06-15", "snapshot_at": base["snapshot_at"], "timezone": "Asia/Shanghai"}
     assert contexts[0]["time_context"] == expected_time
-    agent = ModelGoAgent(api_key="fake-key", dry_run=False)
+    agent = CopyGenerationClient(api_key="fake-key", dry_run=False)
     cards = agent.generate_batch(contexts)
     merged = generation.merge_agent_cards([base], cards, agent.model)[0]
     bundle = build_fact_bundle(merged, [])

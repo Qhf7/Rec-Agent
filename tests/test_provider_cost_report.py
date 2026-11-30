@@ -9,7 +9,7 @@ from agent_benchmark.providers import usage_of
 
 
 def test_chart_labels_use_reported_reasoning_settings():
-    assert LABELS["highland_sol_requested_ultra"] == "ChatGPT 6.1 Sol (xhigh)"
+    assert LABELS["chatgpt61_sol_xhigh"] == "ChatGPT 6.1 Sol (xhigh)"
     assert "Ultra" not in " ".join(LABELS.values())
     assert "thinking on" in LABELS["kimi_k31_thinking"]
     assert LABELS["deepseek_max"] == "DeepSeek V4.1 Flash (Max)"
@@ -31,7 +31,8 @@ def test_report_adds_official_price_equivalents_with_separate_assumptions(tmp_pa
     source.mkdir()
     usage = {"prompt_tokens": 1000, "completion_tokens": 100, "total_tokens": 1100,
              "cached_tokens": 400, "reasoning_tokens": 50, "estimated": True}
-    metric = {"config": {"model": "test", "reasoning_effort": None}, "returned_reasoning_efforts": [],
+    metric = {"config": {"model": "test", "reasoning_effort": None,
+        "base_url": "https://private.example/v1", "api_key_env": "PRIVATE_EVALUATOR_KEY"}, "returned_reasoning_efforts": [],
         "requests": 1, "valid_answers": 1, "agreement_all_attempts": {"task_completed": 1, "tool_parameters": 1, "fact_coverage": 1},
         "prompt_tokens": {"mean_reported": 1000}, "completion_tokens": {"mean_reported": 100},
         "total_tokens": {"mean_reported": 1100}, "reasoning_tokens": {"mean_reported": 50},
@@ -52,3 +53,6 @@ def test_report_adds_official_price_equivalents_with_separate_assumptions(tmp_pa
     assert output["cold"]["per_1000_measured_usd"] == pytest.approx(3)
     assert output["observed"]["per_1000_measured_usd"] == pytest.approx(2.28)
     assert output["cold"]["estimated_count"] == 1
+
+    config = json.loads((target / "summary.json").read_text())["evaluators"]["kimi_k31_thinking"]["config"]
+    assert config == {"model": "test", "reasoning_effort": None}

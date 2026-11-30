@@ -416,8 +416,12 @@ def test_q7_expose_is_returned_alongside_q6_human_review():
     assert result['decision']=='expose'
     assert result['safety_gate_choice']=='human_review'
 
-def test_model_version_is_consistent_across_request():
-    payload=JevAdapter(model='custom-jev').build_payload(_payload_bundle())
+def test_model_version_is_consistent_across_request(monkeypatch):
+    monkeypatch.setenv("JEV_MODEL", "custom-jev")
+    monkeypatch.setenv("JEV_ENDPOINT", "https://review.example/v1/systemone")
+    adapter = JevAdapter()
+    assert adapter.endpoint == "https://review.example/v1/systemone"
+    payload = adapter.build_payload(_payload_bundle())
     assert json.loads(payload['state'])['trace']['model_version']==payload['model']
 
 

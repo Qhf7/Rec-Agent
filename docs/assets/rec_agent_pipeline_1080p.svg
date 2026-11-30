@@ -304,7 +304,7 @@
         AIGR RECOMMENDATION ENGINE
       </text>
       <text x="76" y="66" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" fill="#38bdf8">
-        rec-agent-preset · modelgo_agent.py
+        rec-agent-preset · recommendation_client.py
       </text>
     </g>
 
@@ -618,7 +618,7 @@
       </text>
 
       <text x="14" y="44" font-family="'SF Mono', Menlo, monospace" font-size="10.5" fill="#fbcfe8">
-        POST https://api.modelgo.ai/v1/systemone
+        POST /v1/systemone
       </text>
 
       <!-- Protocol Payload Details -->

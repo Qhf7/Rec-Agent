@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
-import os
 import sys
 import threading
 import time
@@ -18,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __package__ in {None, ""}:
     sys.path.insert(0, str(ROOT))
 
-from jev_adapter import JevAdapter, JevConfigurationError, validate_decision
+from jev_adapter import JevAdapter, JevConfigurationError, jev_settings, validate_decision
 from jev_two_question import TWO_QUESTION_POLICY_VERSION, TWO_QUESTION_SCHEMA_VERSION
 
 
@@ -55,10 +54,11 @@ def run(dataset: Path, output: Path, *, workers: int, timeout: float, retries: i
     if output.exists() and any(output.iterdir()):
         raise ValueError(f"output directory is not empty: {output}")
     bundles = load_bundles(dataset)
-    api_key = os.getenv("MODELGO_API_KEY")
+    settings = jev_settings()
+    api_key = settings["api_key"]
     if not api_key:
-        raise JevConfigurationError("MODELGO_API_KEY is required")
-    endpoint = os.getenv("JEV_ENDPOINT", "https://api.modelgo.ai/v1/systemone")
+        raise JevConfigurationError("JEV_API_KEY is required")
+    endpoint = settings["endpoint"]
     output.mkdir(parents=True, exist_ok=True)
     requests = []
     for bundle in bundles:
@@ -152,7 +152,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=90)
     parser.add_argument("--retries", type=int, default=2)
-    parser.add_argument("--model", default=os.getenv("JEV_MODEL", "jev-1.14.0"))
+    parser.add_argument("--model", default=jev_settings()["model"])
     args = parser.parse_args()
     result = run(args.dataset, args.output, workers=args.workers, timeout=args.timeout,
                  retries=args.retries, model=args.model)

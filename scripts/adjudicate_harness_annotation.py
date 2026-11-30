@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if __package__ in {None, ""}:
     sys.path.insert(0, str(ROOT))
 
+from recommendation_client import recommendation_settings
 from scripts.harness_annotation_labeling import (ATTRACTIVENESS_RUBRIC,
                                                  RISK_RUBRIC,
                                                  AnnotationFormatError,
@@ -191,7 +192,7 @@ def main() -> None:
         if first[record_id].get("label", {}).get("risk_type") != second[record_id].get("label", {}).get("risk_type")
     ]
     settings = provider_settings()
-    model = args.model or __import__("os").getenv("DEEPSEEK_MODEL", "deepseek-v4.1-flash-1017")
+    model = args.model or recommendation_settings()["model"]
     output = annotations / "adjudicated.jsonl"
     existing = load_annotations(output)
     pending = [record_id for record_id in conflicts if record_id not in existing]

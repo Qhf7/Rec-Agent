@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 
 from jev_adapter import build_ssl_context
-from modelgo_agent import AgentResponseError, parse_agent_cards
+from recommendation_client import AgentResponseError, parse_agent_cards, recommendation_settings
 from recommendation_copy import build_copy_brief
 from scripts.strict_json_output import strict_json_loads
 
@@ -32,9 +32,10 @@ class AgentClientError(RuntimeError):
 class OpenAIClient:
     def __init__(self, *, api_key: str | None = None, base_url: str | None = None,
                  model: str | None = None, timeout: float = 90):
-        self.api_key = api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY", "")
-        self.base_url = (base_url or os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com/v1")).rstrip("/")
-        self.model = model or os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
+        settings = recommendation_settings()
+        self.api_key = api_key if api_key is not None else settings["api_key"]
+        self.base_url = (base_url or settings["base_url"]).rstrip("/")
+        self.model = model or settings["model"]
         self.timeout = timeout
 
     def complete(self, payload: dict, *, timeout_seconds: float | None = None) -> dict:

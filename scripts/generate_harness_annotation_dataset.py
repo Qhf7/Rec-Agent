@@ -29,7 +29,7 @@ from canonical_data import (CANONICAL_SCHEMA_VERSION, canonical_promo_snapshot,
                             load_canonical_items, load_canonical_users)
 from fact_bundle import build_fact_bundle
 from generate_full_candidates import user_snapshot
-from modelgo_agent import AgentResponseError, ModelGoAgent
+from recommendation_client import AgentResponseError, CopyGenerationClient
 from recommendation_copy import build_copy_brief, validate_reason_text
 from run_rule_baseline import load_lexicon
 from scripts.migrate_legacy_candidates import validate_candidate_contract
@@ -202,7 +202,6 @@ def _candidate_base(record: dict, items: dict, users: dict) -> dict:
         ],
         "snapshot_at": SNAPSHOT_AT,
         "agent_model": "",
-        "agent_endpoint": "",
         "input_sha256": record["input_sha256"],
     }
 
@@ -235,7 +234,7 @@ def generate_dataset(*, output_dir: Path, count: int, batch_size: int, retries: 
         "schema_version": SCHEMA, "created_at": datetime.now(timezone.utc).isoformat(),
         "snapshot_at": SNAPSHOT_AT, "count": count, "batch_size": batch_size,
         "retries_per_batch": retries, "repair_attempts_per_call": 3, "send": send, "model": settings["model"],
-        "provider": settings["provider"], "endpoint": settings["endpoint"], "plan": plan,
+        "provider": settings["provider"], "plan": plan,
         "jev_called": False,
         "annotation_note": "No Jev result or expected label is included in the human template.",
     })
@@ -248,7 +247,7 @@ def generate_dataset(*, output_dir: Path, count: int, batch_size: int, retries: 
     def run_batch(job):
         batch_index, start, batch = job
         contexts = [record["context"] for record in batch]
-        request_agent = ModelGoAgent(api_key=settings["api_key"], endpoint=settings["endpoint"],
+        request_agent = CopyGenerationClient(api_key=settings["api_key"], endpoint=settings["endpoint"],
                                      model=settings["model"], timeout=100, dry_run=not send,
                                      repair_attempts=3)
         payload = request_agent.build_payload(contexts)
@@ -291,7 +290,7 @@ def generate_dataset(*, output_dir: Path, count: int, batch_size: int, retries: 
             candidate = _candidate_base(record, items, users)
             candidate.update({"exposure_reason": card["exposure_reason"], "generated_reason": card["generated_reason"],
                               "evidence_fields": card["evidence_fields"], "context_summary": "推荐依据：" + "；".join(card["evidence_fields"]),
-                              "agent_model": settings["model"], "agent_endpoint": settings["endpoint"]})
+                              "agent_model": settings["model"]})
             candidate = validate_candidate_contract(candidate)
             validate_reason_text(candidate["exposure_reason"])
             generated.append(candidate)

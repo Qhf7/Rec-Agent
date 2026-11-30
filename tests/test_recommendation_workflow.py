@@ -99,7 +99,7 @@ def test_unknown_or_noncanonical_user_rejected(tmp_path, user_id):
 
 @pytest.mark.parametrize("live", [False, True])
 def test_unknown_user_empty_recommendations_are_noop_without_jev(tmp_path, monkeypatch, live):
-    monkeypatch.delenv("MODELGO_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.setattr(JevAdapter, "__init__", lambda *_args, **_kwargs: pytest.fail("empty export initialized Jev"))
     payload = {"user_id": "u_9999", "recommendations": [], "context_summary": "用户不存在，未生成推荐"}
     report = run_workflow(write_input(tmp_path, payload), tmp_path / "output", live=live)
@@ -280,7 +280,7 @@ def mock_http_response(monkeypatch, raw):
 def test_live_joins_recommendation_with_original_jev_decision(tmp_path, monkeypatch):
     from jev_protocol import build_jev_questions
 
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-key-never-persist")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-key-never-persist")
     answers = {
         key: {"type": "choice", "choice": next(iter(question["criteria"])), "confidence": 0.99}
         for key, question in build_jev_questions("jev-questions-v2").items() if question["type"] == "choice"
@@ -317,7 +317,7 @@ def test_live_joins_recommendation_with_original_jev_decision(tmp_path, monkeypa
 
 @pytest.mark.parametrize("level, expected", [(2.5, "rewrite"), (3, "expose")])
 def test_five_question_workflow_decides_from_frozen_answers(tmp_path, monkeypatch, level, expected):
-    monkeypatch.setenv("MODELGO_API_KEY", "test-only-key")
+    monkeypatch.setenv("JEV_API_KEY", "test-only-key")
     answers = {
         "q2_fact_support": {"choice": "supported", "confidence": 0.9},
         "q3_expression_risk": {"choice": "clean", "confidence": 0.9},
@@ -349,7 +349,7 @@ def test_five_question_workflow_decides_from_frozen_answers(tmp_path, monkeypatc
 def test_default_two_question_workflow_uses_only_model_risk_and_score(
     tmp_path, monkeypatch, risk_type, index, disclosure, expected_compliance, expected_decision,
 ):
-    monkeypatch.setenv("MODELGO_API_KEY", "test-only-key")
+    monkeypatch.setenv("JEV_API_KEY", "test-only-key")
     answers = {
         "risk_type": {"choice": risk_type, "confidence": 0.01},
         "attractiveness_score": {"score": index, "confidence": 0.01},
@@ -376,7 +376,7 @@ def test_default_two_question_workflow_uses_only_model_risk_and_score(
 
 
 def test_two_question_workflow_rejects_five_question_response(tmp_path, monkeypatch):
-    monkeypatch.setenv("MODELGO_API_KEY", "test-only-key")
+    monkeypatch.setenv("JEV_API_KEY", "test-only-key")
     answers = {
         "risk_type": {"choice": "compliant", "confidence": .9},
         "attractiveness_score": {"score": 3, "confidence": .9},
@@ -394,7 +394,7 @@ def test_two_question_workflow_rejects_five_question_response(tmp_path, monkeypa
 
 
 def test_live_keeps_malformed_response_and_records_parse_error(tmp_path, monkeypatch):
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-key")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-key")
     raw = '{"answers": truncated server response'
     mock_http_response(monkeypatch, raw)
     report = run_workflow(write_input(tmp_path), tmp_path / "output", live=True)
@@ -414,7 +414,7 @@ def test_http_error_does_not_fabricate_model_response(tmp_path, monkeypatch):
     import io
     import urllib.error
 
-    monkeypatch.setenv("MODELGO_API_KEY", "private-test-key")
+    monkeypatch.setenv("JEV_API_KEY", "private-test-key")
     def fail_request(*_args, **_kwargs):
         raise urllib.error.HTTPError("https://test.invalid", 401, "unauthorized", {}, io.BytesIO(b"authorization failed"))
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", fail_request)
@@ -454,7 +454,7 @@ def test_cli_works_outside_workspace_without_network(tmp_path):
 def test_workflow_preserves_every_jev_disposition_at_zero_confidence(tmp_path, monkeypatch, choice):
     from jev_protocol import build_jev_questions
 
-    monkeypatch.setenv("MODELGO_API_KEY", "test-only-key")
+    monkeypatch.setenv("JEV_API_KEY", "test-only-key")
     answers = {key: {"choice": next(iter(q["criteria"])), "confidence": 0.0}
                for key, q in build_jev_questions("jev-questions-v2").items() if q["type"] == "choice"}
     answers["q7_final_decision"]["choice"] = choice

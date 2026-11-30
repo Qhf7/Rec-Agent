@@ -40,7 +40,7 @@ python3 scripts/run_recommendation_workflow.py \
 
 ## 调用 Jev
 
-在终端配置 `MODELGO_API_KEY` 后，添加 `--live`：
+在终端配置 Jev 后，添加 `--live` 发起审核。 [模型连接配置](../jev_api_config.example.md)
 
 ```bash
 python3 scripts/run_recommendation_workflow.py \

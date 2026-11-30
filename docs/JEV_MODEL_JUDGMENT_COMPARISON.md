@@ -65,9 +65,11 @@ h01的“心率计步随手看”在所有有效回答中均为合规。现有�
 
 ## 复现
 
+先准备本机评审器配置并加载凭据环境变量。 [评审器配置说明](MODEL_PROVIDER_COMPARISON.md#复现与记录)
+
 ```bash
-python3 -m agent_benchmark.judgment_comparison --config-file examples/evaluator_providers.json --output runs/advertising-judgments --workers 2 --limit 13 --timeout 180
+python3 -m agent_benchmark.judgment_comparison --config-file runs/evaluator_providers.json --output runs/advertising-judgments --workers 2 --limit 13 --timeout 180
 python3 -m agent_benchmark.judgment_report --run runs/advertising-judgments --output runs/advertising-judgments/figures
 ```
 
-这会真实调用六项模型服务；密钥通过环境变量加载。样例配置不含密钥。原始请求/响应、哈希、HTTP状态与用量保存在忽略的runs目录，公开记录只保留可见判断与统计。
+命令会调用已配置的模型服务。原始请求和响应、哈希、HTTP 状态与用量保存在本机的 `runs/` 目录。

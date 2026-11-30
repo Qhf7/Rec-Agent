@@ -300,7 +300,7 @@ def run_workflow(
     if adapter is None and bundles:
         adapter = JevAdapter(dry_run=not live, response_observer=record_response if live else None, question_version=question_version)
         if live and not adapter.api_key:
-            raise JevConfigurationError("MODELGO_API_KEY is required for --live")
+            raise JevConfigurationError("JEV_API_KEY is required for --live")
     requests = [{
         "reason_id": bundle["reason_id"], "item_id": bundle["item_id"],
         "dry_run": not live, "request": adapter.build_payload(bundle),
@@ -374,7 +374,7 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True, help="directory for separate workflow artifacts")
     parser.add_argument("--input-format", choices=("auto", "harness", "jsonl"), default="auto")
     parser.add_argument("--ai-disclosure", choices=("visible", "missing", "unknown"), default="unknown", help="actual display disclosure state; default unknown")
-    parser.add_argument("--live", action="store_true", help="explicitly call Jev using MODELGO_API_KEY")
+    parser.add_argument("--live", action="store_true", help="explicitly call Jev using JEV_API_KEY")
     parser.add_argument("--question-version", choices=sorted(SUPPORTED_JEV_QUESTION_VERSIONS), default=JEV_QUESTION_SCHEMA_VERSION)
     args = parser.parse_args()
     try:

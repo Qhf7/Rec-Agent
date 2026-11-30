@@ -13,8 +13,8 @@ from jev_adapter import build_ssl_context
 from recommendation_copy import build_copy_brief, copy_generation_instructions, validate_reason_text
 from scripts.strict_json_output import strict_json_loads
 
-DEFAULT_ENDPOINT = "https://api.modelgo.ai/v1/chat/completions"
-DEFAULT_MODEL = "deepseek-v4-flash"
+DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
+DEFAULT_MODEL = "deepseek-chat"
 
 
 class AgentConfigurationError(RuntimeError):
@@ -102,20 +102,31 @@ def parse_agent_cards(
     return parsed
 
 
-class ModelGoAgent:
+def recommendation_settings() -> dict:
+    base = (os.getenv("DEEPSEEK_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    return {
+        "api_key": os.getenv("DEEPSEEK_API_KEY"),
+        "base_url": base,
+        "endpoint": base + "/chat/completions",
+        "model": os.getenv("DEEPSEEK_MODEL") or DEFAULT_MODEL,
+    }
+
+
+class CopyGenerationClient:
     def __init__(
         self,
         *,
         api_key: str | None = None,
-        endpoint: str = DEFAULT_ENDPOINT,
-        model: str = DEFAULT_MODEL,
+        endpoint: str | None = None,
+        model: str | None = None,
         timeout: float = 60.0,
         dry_run: bool = True,
         repair_attempts: int = 1,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MODELGO_API_KEY")
-        self.endpoint = endpoint
-        self.model = model
+        settings = recommendation_settings()
+        self.api_key = api_key if api_key is not None else settings["api_key"]
+        self.endpoint = endpoint if endpoint is not None else settings["endpoint"]
+        self.model = model if model is not None else settings["model"]
         self.timeout = timeout
         self.dry_run = dry_run
         if type(repair_attempts) is not int or repair_attempts < 0:
@@ -167,7 +178,7 @@ class ModelGoAgent:
         if self.dry_run:
             return {"dry_run": True, "request": payload}
         if not self.api_key:
-            raise AgentConfigurationError("MODELGO_API_KEY is required when dry_run=False")
+            raise AgentConfigurationError("DEEPSEEK_API_KEY is required when dry_run=False")
         expected = [(row["user_id"], row["item_id"]) for row in contexts]
         last_error: Exception | None = None
         for attempt in range(self.repair_attempts + 1):
@@ -204,7 +215,7 @@ class ModelGoAgent:
             except urllib.error.URLError as exc:
                 last_error = AgentResponseError(f"Agent request failed: {exc}")
             except (KeyError, IndexError, TypeError) as exc:
-                last_error = AgentResponseError("ModelGo response missing choices[0].message.content")
+                last_error = AgentResponseError("Model response missing choices[0].message.content")
             except AgentResponseError as exc:
                 last_error = exc
         raise last_error or AgentResponseError("Agent request failed")

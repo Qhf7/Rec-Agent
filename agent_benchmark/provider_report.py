@@ -14,7 +14,6 @@ LABELS = {
     "deepseek_no_thinking": "DeepSeek V4.1 Flash (thinking disabled)",
     "deepseek_max": "DeepSeek V4.1 Flash (Max)",
     "jev": "Jev 1.14.0",
-    "highland_sol_requested_ultra": "ChatGPT 6.1 Sol (xhigh)",
     "chatgpt61_sol_xhigh": "ChatGPT 6.1 Sol (xhigh)",
     "kimi_k31_thinking": "Kimi K3.1 Pro (thinking on)",
     "claude_opus55": "Claude Opus 5.5 (provider default)",
@@ -99,10 +98,16 @@ def generate(run: Path, output: Path, prices_path: Path | None = None) -> dict:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    published_evaluators = {
+        name: {**metrics, "config": {
+            key: value for key, value in metrics["config"].items() if key not in {"base_url", "api_key_env"}
+        }}
+        for name, metrics in aggregates.items()
+    }
     safe = {"schema_version": summary["schema_version"], "case_count": summary["case_count"],
             "workers": summary["workers"], "repeats": summary["repeats"],
             "source_manifest_sha256": manifest["source_manifest_sha256"],
-            "reference_type": summary["reference_type"], "evaluators": aggregates,
+            "reference_type": summary["reference_type"], "evaluators": published_evaluators,
             "measurement_notes": [
                 "Same frozen trajectories and questions; only evaluator/provider configuration differs.",
                 "All attempted requests remain in agreement and latency denominators.",

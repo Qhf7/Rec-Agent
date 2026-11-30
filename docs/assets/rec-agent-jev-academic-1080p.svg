@@ -84,8 +84,8 @@
     <line x1="20" y1="43" x2="30" y2="33" stroke="#1e40af" stroke-width="2.5"/>
     <line x1="40" y1="43" x2="30" y2="33" stroke="#1e40af" stroke-width="2.5"/>
   </g>
-  <text x="542" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Harness Preset &amp; ModelGo Client</text>
-  <text x="542" y="216" font-family="Menlo, Consolas, monospace" font-size="12" fill="#475569">cordis.patch.yml · modelgo_agent.py</text>
+  <text x="542" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Harness Preset &amp; Recommendation Client</text>
+  <text x="542" y="216" font-family="Menlo, Consolas, monospace" font-size="12" fill="#475569">cordis.patch.yml · recommendation_client.py</text>
   <text x="542" y="234" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#475569">Backbone: DeepSeek-V4-Flash</text>
 
   <!-- MCP Box -->

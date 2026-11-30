@@ -116,13 +116,22 @@ Qwen采用新加坡International美元价作为统一基准；Global官方情景
 
 ## 复现与记录
 
+在项目根目录建立本地评审配置。
+
 ```bash
-python3 -m agent_benchmark.providers --manifest runs/agent-benchmark-v1/judge-matched-final/manifest.json --config-file examples/evaluator_providers.json --output runs/provider-comparison --workers 2 --repeats 1 --timeout 180
+mkdir -p runs
+cp examples/evaluator_providers.json runs/evaluator_providers.json
+```
+
+为各评审器填写服务地址、服务接受的模型标识和凭据环境变量名。将凭据作为环境变量加载后运行评测。 [模型连接配置](../jev_api_config.example.md)
+
+```bash
+python3 -m agent_benchmark.providers --manifest runs/agent-benchmark-v1/judge-matched-final/manifest.json --config-file runs/evaluator_providers.json --output runs/provider-comparison --workers 2 --repeats 1 --timeout 180
 python3 -m agent_benchmark.provider_report --run runs/provider-comparison --output runs/provider-comparison/figures --prices examples/official_model_prices.json
-python3 -m agent_benchmark.judgment_comparison --config-file examples/evaluator_providers.json --output runs/advertising-judgments --workers 2 --limit 13
+python3 -m agent_benchmark.judgment_comparison --config-file runs/evaluator_providers.json --output runs/advertising-judgments --workers 2 --limit 13
 python3 -m agent_benchmark.judgment_report --run runs/advertising-judgments --output runs/advertising-judgments/figures
 ```
 
 [逐例轨迹答卷](assets/provider-comparison/case-results.json) · [质量/成本汇总](assets/provider-comparison/summary.json) · [共同case成本](assets/provider-comparison/paired-costs.json) · [费率配置](../examples/official_model_prices.json)
 
-凭据均为独立环境变量；Claude与Jev共用ModelGo服务，Qwen单独读取QWEN_API_KEY，不覆盖推荐端DeepSeek凭据。原始响应、价格快照和敏感配置保留本机忽略目录，公开工件不含密钥。供应商模型标识及推理元数据描述接口观测，不独立证明底层权重身份。
+原始响应、价格快照和连接配置保存在本地运行目录。模型标识及推理元数据记录接口观测。

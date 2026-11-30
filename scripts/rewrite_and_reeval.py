@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import statistics
 import sys
 from collections import Counter
@@ -24,6 +23,7 @@ from rec_copy_eval_protocol import (
     gate0_deterministic_check,
     sanitize_eval_state,
 )
+from recommendation_client import recommendation_settings
 from recommendation_copy import build_copy_brief, validate_reason_text
 from run_rule_baseline import load_lexicon
 from scripts.run_rec_copy_evaluation import (
@@ -49,12 +49,12 @@ REWRITE_SYSTEM_PROMPT = (
 
 
 def rewrite_one(item: dict[str, Any], diagnosis: dict[str, Any], *, timeout: float) -> dict[str, Any]:
-    api_key = os.getenv("DEEPSEEK_API_KEY", "")
+    settings = recommendation_settings()
+    api_key = settings["api_key"]
     if not api_key:
         raise RuntimeError("DEEPSEEK_API_KEY is missing")
-    base_url = os.getenv("DEEPSEEK_BASE_URL", "https://www.suanyouyou.com/v1").rstrip("/")
-    model = os.getenv("DEEPSEEK_MODEL", "deepseek-v4.1-flash-1017")
-    endpoint = base_url + "/chat/completions"
+    model = settings["model"]
+    endpoint = settings["endpoint"]
 
     bundle = item["bundle"]
     brief = build_copy_brief({

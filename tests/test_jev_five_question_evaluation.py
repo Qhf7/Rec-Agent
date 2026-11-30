@@ -81,7 +81,7 @@ def test_default_prepare_freezes_97_five_question_requests_without_labels_or_net
 
 def test_live_persists_answers_then_replays_same_policy_and_rejects_tampering(tmp_path, monkeypatch):
     fake_key = "secret-only-for-mocked-http"
-    monkeypatch.setenv("MODELGO_API_KEY", fake_key)
+    monkeypatch.setenv("JEV_API_KEY", fake_key)
     output = tmp_path / "live"
 
     def mock_urlopen(request, **_kwargs):
@@ -142,11 +142,11 @@ def test_live_persists_answers_then_replays_same_policy_and_rejects_tampering(tm
 
 
 def test_live_guards_missing_key_call_budget_and_existing_outputs(tmp_path, monkeypatch):
-    monkeypatch.delenv("MODELGO_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.setattr("jev_adapter.urllib.request.urlopen", lambda *_a, **_k: pytest.fail("preflight called network"))
     output = tmp_path / "output"
     fixture = _one_case_fixture(tmp_path)
-    with pytest.raises(JevConfigurationError, match="MODELGO_API_KEY"):
+    with pytest.raises(JevConfigurationError, match="JEV_API_KEY"):
         run_evaluation(output, fixture_path=fixture, repeats=1, live=True)
     assert not output.exists()
     with pytest.raises(ValueError, match="exceed max_calls"):
@@ -163,7 +163,7 @@ def test_live_guards_missing_key_call_budget_and_existing_outputs(tmp_path, monk
 def test_previous_five_question_responses_replay_with_their_original_question_version(tmp_path, monkeypatch):
     import scripts.run_jev_five_question_evaluation as evaluation
 
-    monkeypatch.setenv("MODELGO_API_KEY", "test-only-key")
+    monkeypatch.setenv("JEV_API_KEY", "test-only-key")
     monkeypatch.setattr(evaluation, "VERSION", FIVE_QUESTION_PREVIOUS_SCHEMA_VERSION)
     output = tmp_path / "previous"
 

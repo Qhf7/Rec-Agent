@@ -8,7 +8,7 @@ Supports evaluating:
 - `jsonl`: any custom JSONL file of `fact_bundle-v1/v2` or candidate dicts.
 
 Evaluators:
-- `jev`: Jev SystemOne (`MODELGO_API_KEY`).
+- `jev`: Jev SystemOne (`JEV_API_KEY`).
 - `deepseek`: DeepSeek OpenAI-compatible `chat/completions` (`DEEPSEEK_API_KEY`).
 - `both`: run both evaluators side-by-side and compute agreement statistics.
 - `dry-run`: Gate 0 deterministic checks + request preparation only (no API calls).
@@ -39,7 +39,8 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(ROOT))
 
 from fact_bundle import build_fact_bundle
-from jev_adapter import DEFAULT_ENDPOINT, DEFAULT_MODEL, build_ssl_context
+from jev_adapter import build_ssl_context, jev_settings
+from recommendation_client import recommendation_settings
 from rec_copy_eval_protocol import (
     ALL_QUESTION_KEYS,
     CHOICE_KEYS,
@@ -240,11 +241,12 @@ def _call_http_json(url: str, headers: dict[str, str], payload: dict[str, Any], 
 
 
 def evaluate_with_jev(item: dict[str, Any], questions: dict[str, Any], *, timeout: float) -> dict[str, Any]:
-    api_key = os.getenv("MODELGO_API_KEY", "")
+    settings = jev_settings()
+    api_key = settings["api_key"]
     if not api_key:
-        raise RuntimeError("MODELGO_API_KEY is missing")
-    model = os.getenv("JEV_MODEL", DEFAULT_MODEL)
-    endpoint = os.getenv("JEV_ENDPOINT", DEFAULT_ENDPOINT)
+        raise RuntimeError("JEV_API_KEY is missing")
+    model = settings["model"]
+    endpoint = settings["endpoint"]
     bundle = item["bundle"]
     gate0 = gate0_deterministic_check(bundle)
     state = sanitize_eval_state(bundle, model_version=model)
@@ -272,12 +274,12 @@ def evaluate_with_jev(item: dict[str, Any], questions: dict[str, Any], *, timeou
 
 
 def evaluate_with_deepseek(item: dict[str, Any], questions: dict[str, Any], *, timeout: float) -> dict[str, Any]:
-    api_key = os.getenv("DEEPSEEK_API_KEY", "")
+    settings = recommendation_settings()
+    api_key = settings["api_key"]
     if not api_key:
         raise RuntimeError("DEEPSEEK_API_KEY is missing")
-    base_url = os.getenv("DEEPSEEK_BASE_URL", "https://www.suanyouyou.com/v1").rstrip("/")
-    model = os.getenv("DEEPSEEK_MODEL", "deepseek-v4.1-flash-1017")
-    endpoint = base_url + "/chat/completions"
+    model = settings["model"]
+    endpoint = settings["endpoint"]
     bundle = item["bundle"]
     gate0 = gate0_deterministic_check(bundle)
     state = sanitize_eval_state(bundle, model_version=model)

@@ -35,6 +35,7 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(ROOT))
 
 from jev_adapter import build_ssl_context
+from recommendation_client import recommendation_settings
 from scripts.annotation_screen import screen_row
 from scripts.harness_annotation_labeling import (AnnotationFormatError,
                                                  build_messages,
@@ -64,11 +65,10 @@ def load_dotenv(path: Path) -> None:
 
 
 def provider_settings() -> dict[str, str]:
-    base = os.getenv("DEEPSEEK_BASE_URL", "").rstrip("/")
-    key = os.getenv("DEEPSEEK_API_KEY", "")
-    if not base or not key:
-        raise ProviderError("DEEPSEEK_BASE_URL and DEEPSEEK_API_KEY are required")
-    return {"endpoint": base + "/chat/completions", "api_key": key}
+    settings = recommendation_settings()
+    if not settings["api_key"]:
+        raise ProviderError("DEEPSEEK_API_KEY is required")
+    return {"endpoint": settings["endpoint"], "api_key": settings["api_key"]}
 
 
 def chat_completion(
@@ -320,7 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", default=str(DEFAULT_DATASET))
     parser.add_argument("--pass", dest="pass_name", choices=PASS_NAMES, required=True)
-    parser.add_argument("--model", default=os.getenv("DEEPSEEK_MODEL", "deepseek-v4.1-flash-1017"))
+    parser.add_argument("--model", default=recommendation_settings()["model"])
     parser.add_argument("--output")
     parser.add_argument("--record-ids", help="file with one record_id per line")
     parser.add_argument("--sample-fraction", type=float, default=0.0)
@@ -336,9 +336,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    load_dotenv(ROOT / ".env")
     parser = build_parser()
     args = parser.parse_args()
-    load_dotenv(ROOT / ".env")
     if args.temperature is None:
         args.temperature = 0.6 if args.pass_name == "annotator2" else 0.0
     if args.pass_name == "adjudicate":

@@ -12,7 +12,6 @@ from copy import deepcopy
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import random
 import time
@@ -20,7 +19,8 @@ import urllib.error
 import urllib.request
 
 from canonical_data import load_canonical_items
-from jev_adapter import build_ssl_context
+from jev_adapter import build_ssl_context, jev_settings
+from recommendation_client import recommendation_settings
 from scripts.strict_json_output import strict_json_loads
 
 VERSION = "agent-trace-judge-v2-visible"
@@ -113,14 +113,14 @@ def usage_of(envelope: dict) -> dict:
 
 def request_judge(kind: str, state: dict, *, timeout: float = 75) -> tuple[dict, dict, dict]:
     if kind == "jev":
-        endpoint = "https://api.modelgo.ai/v1/systemone"
-        key = os.environ.get("MODELGO_API_KEY", "")
-        payload = {"model": "jev-1.14.0", "state": json.dumps(state, ensure_ascii=False, separators=(",", ":")),
+        settings = jev_settings()
+        endpoint, key = settings["endpoint"], settings["api_key"]
+        payload = {"model": settings["model"], "state": json.dumps(state, ensure_ascii=False, separators=(",", ":")),
                    "questions": questions()}
     elif kind == "llm":
-        endpoint = os.environ["DEEPSEEK_BASE_URL"].rstrip("/") + "/chat/completions"
-        key = os.environ.get("DEEPSEEK_API_KEY", "")
-        payload = {"model": os.environ["DEEPSEEK_MODEL"], "temperature": 0, "max_tokens": 500,
+        settings = recommendation_settings()
+        endpoint, key = settings["endpoint"], settings["api_key"]
+        payload = {"model": settings["model"], "temperature": 0, "max_tokens": 500,
                    "thinking": {"type": "disabled"}, "response_format": {"type": "json_object"},
                    "messages": [{"role": "system", "content": "你是Agent轨迹评审器。严格按输入questions逐题选择，只返回JSON：{\"answers\":{题目名:{\"choice\":允许选项,\"confidence\":0至1}}}。不输出解释。"},
                                 {"role": "user", "content": json.dumps(state, ensure_ascii=False, separators=(",", ":"))}]}

@@ -21,7 +21,7 @@ from jev_five_question import FIVE_QUESTION_PREVIOUS_SCHEMA_VERSION, FIVE_QUESTI
 from jev_two_question import TWO_QUESTION_SCHEMA_VERSION, aggregate_two_question_answers
 
 
-DEFAULT_ENDPOINT = "https://api.modelgo.ai/v1/systemone"
+DEFAULT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
 DEFAULT_MODEL = "jev-1.14.0"
 DEFAULT_SCORE_NAME = "jev-compliance-v1"
 ATTRACTIVENESS_SCORE_NAME = "jev-attractiveness-v1"
@@ -176,22 +176,31 @@ def build_evidence_from_fact_bundle(fact_bundle: dict) -> list[str]:
     return evidence
 
 
+def jev_settings() -> dict:
+    return {
+        "api_key": os.getenv("JEV_API_KEY"),
+        "endpoint": os.getenv("JEV_ENDPOINT") or DEFAULT_ENDPOINT,
+        "model": os.getenv("JEV_MODEL") or DEFAULT_MODEL,
+    }
+
+
 class JevAdapter:
     def __init__(
         self,
         *,
         api_key: str | None = None,
-        endpoint: str = DEFAULT_ENDPOINT,
-        model: str = DEFAULT_MODEL,
+        endpoint: str | None = None,
+        model: str | None = None,
         score_name: str = DEFAULT_SCORE_NAME,
         timeout: float = 30.0,
         dry_run: bool = True,
         response_observer: Callable[[str, str], None] | None = None,
         question_version: str | None = None,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MODELGO_API_KEY")
-        self.endpoint = endpoint
-        self.model = model
+        settings = jev_settings()
+        self.api_key = api_key if api_key is not None else settings["api_key"]
+        self.endpoint = endpoint if endpoint is not None else settings["endpoint"]
+        self.model = model if model is not None else settings["model"]
         self.score_name = score_name
         self.timeout = timeout
         self.dry_run = dry_run
@@ -215,7 +224,7 @@ class JevAdapter:
             payload = self.build_payload(fact_bundle)
             return {"dry_run": True, "request": payload}
         if not self.api_key:
-            raise JevConfigurationError("MODELGO_API_KEY is required when dry_run=False")
+            raise JevConfigurationError("JEV_API_KEY is required when dry_run=False")
         payload = self.build_payload(fact_bundle)
 
         request = urllib.request.Request(

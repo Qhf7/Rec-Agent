@@ -1,4 +1,4 @@
-"""Generate fact-grounded advertising candidates through ModelGo DeepSeek."""
+"""Generate fact-grounded advertising candidates with a compatible recommendation model."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from scripts.migrate_legacy_candidates import validate_candidate_contract
-from modelgo_agent import AgentResponseError, ModelGoAgent, parse_agent_cards
+from recommendation_client import AgentResponseError, CopyGenerationClient, parse_agent_cards
 from recommendation_copy import build_copy_brief
 
 
@@ -55,7 +55,7 @@ def merge_agent_cards(base_candidates: list[dict], cards: list[dict], model: str
         row["exposure_reason"] = card["exposure_reason"]
         row["generated_reason"] = row["exposure_reason"]
         row["agent_version"] = "rec-agent-v2"
-        row["generation_mode"] = "modelgo_llm_copy_v2"
+        row["generation_mode"] = "llm_copy_v2"
         row["agent_model"] = model
         row["evidence_fields"] = list(card["evidence_fields"])
         row["agent_evidence_fields"] = list(card["evidence_fields"])
@@ -95,7 +95,7 @@ def main() -> None:
     pairs = [(row["user_id"], row["item_id"]) for row in natural]
     if len(set(pairs)) != len(pairs):
         parser.error("natural source contains duplicate user/item pairs; select one source reason per pair")
-    agent = ModelGoAgent(dry_run=not args.send, timeout=90)
+    agent = CopyGenerationClient(dry_run=not args.send, timeout=90)
     generated = []
     errors = []
     request_count = 0

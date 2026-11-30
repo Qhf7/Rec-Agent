@@ -10,8 +10,8 @@ Rec-Agent 将商品推荐与 Jev 审核连接为一个可视化工作流。按�
 | 了解 Jev 的判断标准 | [问题与评分](JEV_QUESTIONS.md) |
 | 接入 Jev 输入与输出 | [协议参考](JEV_JUDGMENT_PROTOCOL.md) |
 | 查阅模型信息使用范围 | [输入与处置说明](JEV_QUESTIONS_INPUT_DECISION_GUIDE.md) |
-| 配置 Jev API | [接口配置](../jev_api_config.example.md) |
-| 了解数据字段与反馈记录 | [数据契约](../data/README.md) |
+| 配置推荐与审核模型 | [模型连接配置](../jev_api_config.example.md) |
+| 接入自有数据、了解数据字段与反馈记录 | [数据契约](../data/README.md) |
 | 参与开发 | [贡献指南](../CONTRIBUTING.md) |
 | 复现Agent评测与本地训练 | [Agent评测指南](AGENT_BENCHMARK.md) |
 | 查看能力建设状态 | [任务清单与进度](AGENT_ROADMAP.md) |

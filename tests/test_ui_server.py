@@ -57,7 +57,7 @@ def test_unknown_user_has_no_model_calls(manager, mode):
 
 
 def test_invalid_and_unavailable_requests_do_not_create_runs(manager, monkeypatch):
-    monkeypatch.delenv("MODELGO_API_KEY", raising=False)
+    monkeypatch.delenv("JEV_API_KEY", raising=False)
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
     for payload in ({"user_id": "../secret"}, {"user_id": "u_0001", "mode": "oops"}, {"user_id": "u_0001", "api_key": "secret"}, {"user_id": "u_0002", "mode": "sample"}, {"user_id": "u_0001", "mode": "live"}):
         with pytest.raises(ValueError):
@@ -66,10 +66,17 @@ def test_invalid_and_unavailable_requests_do_not_create_runs(manager, monkeypatc
 
 
 def test_config_reports_only_credential_presence(manager, monkeypatch):
-    monkeypatch.setenv("MODELGO_API_KEY", "fixture-private-key")
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setenv("JEV_API_KEY", "fixture-review-key")
+    assert manager.config()["live_available"] is False
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "fixture-recommendation-key")
+    monkeypatch.setenv("JEV_MODEL", "fixture-review-model")
     config = manager.config()
-    assert config["live_available"] and config["credentials"]["jev_configured"]
-    assert "fixture-private-key" not in json.dumps(config)
+    assert config["live_available"]
+    assert config["credentials"] == {"recommendation_configured": True, "jev_configured": True}
+    assert config["jev_model"] == "fixture-review-model"
+    assert "fixture-review-key" not in json.dumps(config)
+    assert "fixture-recommendation-key" not in json.dumps(config)
     assert config["user_count"] == config["item_count"] == 200
 
 
@@ -113,7 +120,9 @@ def test_recommendation_client_repairs_once_and_enforces_actual_evidence(tmp_pat
     invalid = deepcopy(valid)
     invalid["cards"][0]["exposure_reason"] = "24包随手抽"
     private = "fixture-private-key"
-    monkeypatch.setenv("MODELGO_API_KEY", private)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", private)
+    monkeypatch.setenv("DEEPSEEK_BASE_URL", "https://recommender.example/v1/")
+    monkeypatch.setenv("DEEPSEEK_MODEL", "deepseek-test")
     responses = iter([invalid, valid])
     calls = []
     class Response:
@@ -131,7 +140,9 @@ def test_recommendation_client_repairs_once_and_enforces_actual_evidence(tmp_pat
     assert len(result) == 3 and len(calls) == client.network_calls == 2
     assert all(private not in p.read_text() for p in tmp_path.glob("*.json"))
     assert result[0]["exposure_reason"] == cards[0]["exposure_reason"]
+    assert all(c.full_url == "https://recommender.example/v1/chat/completions" for c in calls)
     payloads = [json.loads(c.data) for c in calls]
+    assert all(payload["model"] == "deepseek-test" for payload in payloads)
     assert [p["max_tokens"] for p in payloads] == [8192, 16384]
     assert all(p["response_format"] == {"type": "json_object"} and p["thinking"] == {"type": "disabled"} for p in payloads)
     prompt = json.loads(payloads[0]["messages"][1]["content"])
@@ -141,7 +152,7 @@ def test_recommendation_client_repairs_once_and_enforces_actual_evidence(tmp_pat
 
 def test_reasoning_budget_exhaustion_is_retried_but_never_published(tmp_path, manager, monkeypatch):
     from canonical_data import load_canonical_items
-    monkeypatch.setenv("MODELGO_API_KEY", "fixture-private-key")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "fixture-private-key")
     class Response:
         def __enter__(self): return self
         def __exit__(self, *args): pass

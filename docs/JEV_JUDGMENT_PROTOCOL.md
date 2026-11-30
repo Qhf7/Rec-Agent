@@ -78,4 +78,4 @@ decision = expose  当 compliance = Y 且 attractiveness_score > 40；否则为 
 
 规范源为 `data/raw/`，商品 ID 使用 `i_####`，金额使用整数分。候选版本为 `rec-candidate-v2`，事实包版本为 `fact-bundle-v2`，当前数据版本为 `canonical-2026-06-15-v1`。工作流使用数据集的业务日期与事实快照，字段说明见[数据文档](../data/README.md)。
 
-[API 配置](../jev_api_config.example.md) · [题目定义](JEV_QUESTIONS.md) · [使用说明](STANDALONE_WORKFLOW.md)
+[模型连接配置](../jev_api_config.example.md) · [题目定义](JEV_QUESTIONS.md) · [使用说明](STANDALONE_WORKFLOW.md)

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from modelgo_agent import AgentResponseError, ModelGoAgent, parse_agent_cards
+from recommendation_client import AgentResponseError, CopyGenerationClient, parse_agent_cards
 
 
 def test_parse_agent_cards_validates_json_array_and_ids():
@@ -23,23 +23,23 @@ def test_parse_agent_cards_accepts_user_facing_exposure_reason():
 
 
 def test_build_payload_requires_structured_output():
-    agent = ModelGoAgent(api_key="test-key", dry_run=True)
+    agent = CopyGenerationClient(api_key="test-key", dry_run=True)
     payload = agent.build_payload([
         {"user_id": "u1", "item_id": "i1", "user_context": {"city": "成都"}, "item": {"functions": ["折叠"]}}
     ])
 
-    assert payload["model"] == "deepseek-v4-flash"
+    assert payload["model"] == "deepseek-chat"
     assert "cards" in payload["messages"][1]["content"]
     assert "不超过20字符" in payload["messages"][1]["content"]
     assert payload["temperature"] == 0.7
 
 
 def test_dry_run_returns_request_without_network():
-    agent = ModelGoAgent(api_key="test-key", dry_run=True)
+    agent = CopyGenerationClient(api_key="test-key", dry_run=True)
     result = agent.generate_batch([{"user_id": "u1", "item_id": "i1", "user_context": {}, "item": {}}])
 
     assert result["dry_run"] is True
-    assert result["request"]["model"] == "deepseek-v4-flash"
+    assert result["request"]["model"] == "deepseek-chat"
 
 
 def _card(item_id="i1", reason="原生木浆抽纸，清洁随手抽"):
@@ -59,7 +59,7 @@ def test_duplicate_missing_and_unexpected_pairs_are_rejected(cards):
 
 
 def test_duplicate_input_pair_is_rejected_before_generating():
-    agent = ModelGoAgent(dry_run=True)
+    agent = CopyGenerationClient(dry_run=True)
     context = {"user_id": "u1", "item_id": "i1", "item": {}}
     with pytest.raises(AgentResponseError, match="duplicate requested"):
         agent.generate_batch([context, context])
@@ -77,7 +77,7 @@ def test_invalid_reason_text_is_rejected(reason):
 
 
 def test_payload_uses_copy_brief_and_excludes_old_copy_and_unneeded_data():
-    payload = ModelGoAgent(dry_run=True).build_payload([{
+    payload = CopyGenerationClient(dry_run=True).build_payload([{
         "user_id": "u1", "item_id": "i1", "item": {"spec": "3层100抽×24包", "functions": ["清洁", "吸水"]},
         "user_context": {"city": "广州", "raw_behavior": {"secret": "raw-history-marker"}},
         "exposure_reason": "old-template-marker", "gold": "gold-label-marker",

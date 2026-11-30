@@ -4,7 +4,7 @@
 
 ## 环境与数据
 
-安装项目MCP依赖；模型联网调用读取进程中的 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL` 和 `MODELGO_API_KEY`。按[配置指南](WEB_UI.md)加载本机环境。
+安装项目 MCP 依赖，并按模型连接配置为联网评测加载本机环境。 [模型连接配置](../jev_api_config.example.md)
 绘图另需 `pip install matplotlib`；学习式重排需 `pip install numpy`。本地训练完整依赖见后文。以下命令使用同一运行目录，首次执行前确保目录尚未存在。
 
 ```bash

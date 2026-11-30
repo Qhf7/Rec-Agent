@@ -148,9 +148,9 @@ def run_evaluation(output_dir: str | Path, *, repeats: int = 1, workers: int = 3
     tasks, requests = prepare_tasks(repeats=repeats, model=model)
     if len(tasks) > max_calls:
         raise ValueError(f"planned calls {len(tasks)} exceed max_calls={max_calls}; no requests sent")
-    api_key = os.getenv("MODELGO_API_KEY") if live else None
+    api_key = os.getenv("JEV_API_KEY") if live else None
     if live and not api_key:
-        raise JevConfigurationError("MODELGO_API_KEY is required for --live")
+        raise JevConfigurationError("JEV_API_KEY is required for --live")
     manifest = {"schema_version": SCHEMA, "question_schema_version": VERSION, "policy_version": TWO_QUESTION_POLICY_VERSION,
                 "model": model, "mode": "live" if live else "prepare", "scenario_date": SCENARIO_DATE,
                 "repeats": repeats, "tasks": tasks, "tasks_sha256": _hash(tasks)}

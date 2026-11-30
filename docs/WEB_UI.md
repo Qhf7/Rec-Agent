@@ -26,46 +26,9 @@ python3 ui_server.py
 
 实时工作流在服务器端执行。桌面 DeepSeek Harness 预设可单独使用，其 JSON 输出也可交给[独立审核工作流](STANDALONE_WORKFLOW.md)。
 
-## 模型配置
+## 实时模型连接
 
-在启动服务的终端中设置环境变量；服务不自动读取 `.env`。修改配置后需重启服务。
-
-| 环境变量 | 用途 | 默认值 |
-| --- | --- | --- |
-| `MODELGO_API_KEY` | Jev 审核；未配置 DeepSeek 独立密钥时也用于推荐 | 必填（实时模式） |
-| `DEEPSEEK_API_KEY` | 使用 DeepSeek 接口生成推荐 | 可选 |
-| `DEEPSEEK_BASE_URL` | DeepSeek API 基础地址 | `https://api.deepseek.com/v1` |
-| `DEEPSEEK_MODEL` | 推荐模型 | 直连为 `deepseek-chat`；ModelGo 为 `deepseek-v4-flash` |
-
-例如，在 macOS 默认 zsh 中隐藏输入已有的 ModelGo 密钥：
-
-```bash
-read -s MODELGO_API_KEY
-export MODELGO_API_KEY
-python3 ui_server.py
-```
-
-使用 DeepSeek 独立额度时，再设置 `DEEPSEEK_API_KEY`；Jev 仍使用 `MODELGO_API_KEY`。页面可查看模型与配置状态，密钥只保留在服务端环境中。
-
-### 复用桌面 Harness 提供商
-
-推荐端支持 OpenAI Chat Completions 兼容服务。将 `DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL` 和 `DEEPSEEK_API_KEY` 设置为桌面 Harness 中同一提供商的配置。例如：
-
-```bash
-export DEEPSEEK_BASE_URL="https://www.suanyouyou.com/v1"
-export DEEPSEEK_MODEL="deepseek-v4.1-flash-1017"
-```
-
-基础地址使用 `/v1`，后端自动追加 `/chat/completions`。密钥通过环境变量提供。也可复制 [`.env.example`](../.env.example) 为本机 `.env`，填写凭据并取消所需配置前的注释，然后在 macOS / Linux 终端加载并启动：
-
-```bash
-set -a
-source .env
-set +a
-python3 ui_server.py
-```
-
-`.env` 已加入 Git 忽略规则。更新配置后重启服务；独立 Jev 阶段继续使用 ModelGo SystemOne 接口。
+实时模式从服务端环境加载推荐与 Jev 配置。配置好后重启工作台，即可在页面查看连接状态。 [模型连接配置](../jev_api_config.example.md)
 
 ## 结果说明
 
