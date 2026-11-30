@@ -1,4 +1,4 @@
-"""Generate natural recommendation candidates through ModelGo DeepSeek fallback Agent."""
+"""Generate natural recommendation candidates through a Chat Completions-compatible endpoint."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from modelgo_agent import ModelGoAgent
+from recommendation_client import RecommendationClient
 
 
 def load_jsonl(path: str | Path) -> list[dict]:
@@ -38,7 +38,7 @@ def merge_agent_cards(base_candidates: list[dict], cards: list[dict], model: str
         row["reason_id"] = f"r_agent_{start_index + index - 1:04d}"
         row["exposure_reason"] = card.get("exposure_reason", card["generated_reason"])
         row["generated_reason"] = row["exposure_reason"]
-        row["generation_mode"] = "modelgo_agent_fallback_v1"
+        row["generation_mode"] = "chat_completions_agent_v1"
         row["agent_model"] = model
         row["agent_evidence_fields"] = card["evidence_fields"]
         merged.append(row)
@@ -61,7 +61,7 @@ def main() -> None:
     stress = [row for row in source if row.get("source") == "stress"]
     if args.limit:
         natural = natural[: args.limit]
-    agent = ModelGoAgent(dry_run=not args.send, timeout=90)
+    agent = RecommendationClient(dry_run=not args.send, timeout=90)
     generated = []
     errors = []
     request_count = 0
@@ -93,7 +93,7 @@ def main() -> None:
         "errors": errors,
         "model": agent.model,
         "mode": "send" if args.send else "dry_run",
-        "note": "ModelGo fallback; official DeepSeek Harness remains blocked until DEEPSEEK_API_KEY is configured.",
+        "note": "Batch recommendation generation via a Chat Completions-compatible endpoint.",
     }
 
     if args.send:

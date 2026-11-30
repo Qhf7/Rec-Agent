@@ -11,7 +11,6 @@ import urllib.request
 from typing import Any
 
 
-DEFAULT_ENDPOINT = "https://api.modelgo.ai/v1/systemone"
 DEFAULT_MODEL = "jev-1.14.0"
 DEFAULT_SCORE_NAME = "jev-compliance-v1"
 DECISIONS = {"expose", "rewrite", "human_review", "block"}
@@ -112,15 +111,15 @@ class JevAdapter:
         self,
         *,
         api_key: str | None = None,
-        endpoint: str = DEFAULT_ENDPOINT,
-        model: str = DEFAULT_MODEL,
+        endpoint: str | None = None,
+        model: str | None = None,
         score_name: str = DEFAULT_SCORE_NAME,
         timeout: float = 30.0,
         dry_run: bool = True,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MODELGO_API_KEY")
-        self.endpoint = endpoint
-        self.model = model
+        self.api_key = api_key if api_key is not None else os.getenv("JEV_API_KEY")
+        self.endpoint = endpoint if endpoint is not None else os.getenv("JEV_ENDPOINT")
+        self.model = model if model is not None else os.getenv("JEV_MODEL") or DEFAULT_MODEL
         self.score_name = score_name
         self.timeout = timeout
         self.dry_run = dry_run
@@ -170,7 +169,9 @@ class JevAdapter:
         if self.dry_run:
             return {"dry_run": True, "request": payload}
         if not self.api_key:
-            raise JevConfigurationError("MODELGO_API_KEY is required when dry_run=False")
+            raise JevConfigurationError("JEV_API_KEY is required when dry_run=False")
+        if not self.endpoint:
+            raise JevConfigurationError("JEV_ENDPOINT is required when dry_run=False")
 
         request = urllib.request.Request(
             self.endpoint,

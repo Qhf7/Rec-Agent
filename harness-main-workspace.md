@@ -1,8 +1,6 @@
 # Rec-Agent 主工作区配置
 
-当前统一工作区：
-
-`/Users/qiaohongfei/Desktop/实习/Jev曝光审核`
+将 Rec-Agent 仓库根目录设为 Harness 工作区。
 
 ## Harness preset
 
@@ -14,7 +12,7 @@
 
 ## MCP 启动
 
-在主工作区运行：
+根据本机路径填写 `rec-agent-mcp/cordis.patch.yml` 中的仓库目录和启动脚本路径。在仓库根目录运行：
 
 ```bash
 python3 mcp_server.py
@@ -49,7 +47,7 @@ Harness 中对应的工具名为：`mcp__rec-agent-data__get_user_profile`、
 
 ## 独立结果查看器
 
-Harness 的消息区域可能压缩 JSON 空白。可打开主工作区中的 [rec-agent-viewer.html](</Users/qiaohongfei/Desktop/实习/Jev曝光审核/rec-agent-viewer.html>)，把 Harness 整段输出粘贴进去，点击“格式化结果”。查看器会保留原始输入，并在右侧独立生成 2 个空格缩进、逐项换行的结果；“复制格式化结果”可以直接复制可读版本，同时下方展示用户画像和推荐卡片。
+Harness 的消息区域可能压缩 JSON 空白。可打开主工作区中的 [rec-agent-viewer.html](rec-agent-viewer.html)，把 Harness 整段输出粘贴进去，点击“格式化结果”。查看器会保留原始输入，并在右侧独立生成 2 个空格缩进、逐项换行的结果；“复制格式化结果”可以直接复制可读版本，同时下方展示用户画像和推荐卡片。
 
 命令行也可以格式化结果：
 

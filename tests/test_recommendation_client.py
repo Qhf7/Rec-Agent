@@ -1,4 +1,4 @@
-from modelgo_agent import ModelGoAgent, parse_agent_cards
+from recommendation_client import RecommendationClient, parse_agent_cards
 
 
 def test_parse_agent_cards_validates_json_array_and_ids():
@@ -19,19 +19,19 @@ def test_parse_agent_cards_accepts_user_facing_exposure_reason():
 
 
 def test_build_payload_requires_structured_output():
-    agent = ModelGoAgent(api_key="test-key", dry_run=True)
+    agent = RecommendationClient(model="example-model", api_key="test-key", dry_run=True)
     payload = agent.build_payload([
         {"user_id": "u1", "item_id": "i1", "user_context": {"city": "成都"}, "item": {"functions": ["折叠"]}}
     ])
 
-    assert payload["model"] == "deepseek-v4-flash"
+    assert payload["model"] == "example-model"
     assert "cards" in payload["messages"][1]["content"]
     assert "不超过24个汉字" in payload["messages"][1]["content"]
 
 
 def test_dry_run_returns_request_without_network():
-    agent = ModelGoAgent(api_key="test-key", dry_run=True)
+    agent = RecommendationClient(model="example-model", api_key="test-key", dry_run=True)
     result = agent.generate_batch([{"user_id": "u1", "item_id": "i1", "user_context": {}, "item": {}}])
 
     assert result["dry_run"] is True
-    assert result["request"]["model"] == "deepseek-v4-flash"
+    assert result["request"]["model"] == "example-model"

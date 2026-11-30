@@ -32,7 +32,7 @@ flowchart LR
 | --- | --- | --- |
 | **Rec-Agent preset** | 编排选品、生成用户可见曝光理由、输出严格 JSON | [`rec-agent-preset/`](rec-agent-preset/) |
 | **MCP data layer** | 只读查询用户、行为、商品、促销和会话场景 | [`mcp_server.py`](mcp_server.py) |
-| **ModelGo Agent** | 为批量候选生成提供 dry-run / HTTP 客户端 | [`modelgo_agent.py`](modelgo_agent.py) |
+| **推荐生成客户端** | 为批量候选生成提供 dry-run / HTTP 客户端 | [`recommendation_client.py`](recommendation_client.py) |
 | **Fact Bundle** | 将候选结果转换为可审核、可追溯的事实包 | [`fact_bundle.py`](fact_bundle.py) |
 | **Jev Adapter** | 调用或模拟 `jev-1.14.0` 的审核判决 | [`jev_adapter.py`](jev_adapter.py) |
 | **结果查看器** | 从 Harness 整段输出中提取 JSON，展示缩进 JSON 和推荐卡片 | [`rec-agent-viewer.html`](rec-agent-viewer.html) |
@@ -101,7 +101,6 @@ Rec-Agent 不输出 Jev 判决字段，避免生成模型替代下游合规判�
 ## 本地运行
 
 ```bash
-cd /Users/qiaohongfei/Desktop/实习/Jev曝光审核
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-mcp.txt
@@ -116,14 +115,7 @@ python3 generate_exposure_click_history.py
 python3 mcp_server.py
 ```
 
-真实 ModelGo / Jev 调用使用环境变量，不要把密钥写入仓库：
-
-```bash
-cp .env.example .env
-export MODELGO_API_KEY="<your-api-key>"
-```
-
-默认流程使用 `dry_run`，不会产生外部调用费用。接口配置说明见 [`jev_api_config.example.md`](jev_api_config.example.md)。
+默认流程使用 `dry_run`。使用自己的模型服务时，按通用配置说明填写环境变量。 [模型服务配置](jev_api_config.example.md)
 
 ## 结果查看器
 
@@ -148,7 +140,7 @@ pbpaste | python3 scripts/format_rec_agent_output.py
 ├── rec-agent-preset/         # DeepSeek Harness Rec-Agent 预设
 ├── rec-agent-mcp/            # Harness MCP bundle
 ├── mcp_server.py             # 只读 MCP 工具服务
-├── modelgo_agent.py          # 推荐候选生成客户端
+├── recommendation_client.py          # 推荐候选生成客户端
 ├── fact_bundle.py            # Jev 事实包构造
 ├── jev_adapter.py            # Jev 调用与安全门禁
 ├── rec-agent-viewer.html     # 独立结果查看器
@@ -164,4 +156,4 @@ pytest -q                 43 passed
 scripts/validate_data.py  PASS: all hard checks passed
 ```
 
-这是一个脱离生产数据的可复现实验项目。真实生产接入时，需要替换 mock 数据源、补充权限与审计策略，并在独立环境配置 ModelGo / Jev 凭据。
+这是一个脱离生产数据的可复现实验项目。真实生产接入时，需要替换 mock 数据源、补充权限与审计策略，并在独立环境配置 推荐和审核服务的凭据。

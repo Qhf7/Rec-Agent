@@ -1,30 +1,32 @@
-# Jev API 接入配置说明
+# 模型服务配置
 
-## 1. 已验证的接口
+推荐生成使用兼容 Chat Completions 的服务。Jev 审核使用兼容 SystemOne 的服务。按所选平台提供的地址、模型 ID 和凭据填写环境变量。
 
-本项目实际验证通过的是 ModelGo 的 SystemOne 协议：
+| 环境变量 | 用途 |
+| --- | --- |
+| `DEEPSEEK_BASE_URL` | 推荐服务的 API 基础地址，客户端追加 `/chat/completions`。默认使用 DeepSeek 官方 API。 |
+| `DEEPSEEK_API_KEY` | 推荐服务的访问令牌。 |
+| `DEEPSEEK_MODEL` | 推荐模型 ID，默认 `deepseek-chat`。 |
+| `JEV_ENDPOINT` | 审核服务提供的完整 SystemOne 请求地址。 |
+| `JEV_API_KEY` | 审核服务的访问令牌。 |
+| `JEV_MODEL` | 审核模型 ID，默认 `jev-1.14.0`。 |
 
-- Endpoint：`https://api.modelgo.ai/v1/systemone`
-- Model：`jev-1.14.0`
-- Authentication：`Authorization: Bearer $MODELGO_API_KEY`
-- Content-Type：`application/json`
-
-你提供的 `/v1/content_generation/tasks` 对 `jev-1.14.0` 返回了 `model_protocol_not_offered`，因此不作为 Jev 判决接口使用。
-
-## 2. 环境变量
+复制 `.env.example` 为本机 `.env` 并填写所需变量，再在同一终端启动工作流。
 
 ```bash
-export MODELGO_API_KEY="<your-api-key>"
+cp .env.example .env
+# Edit .env before loading it.
+set -a
+source .env
+set +a
 ```
 
-密钥只通过环境变量提供，不写入代码、Markdown、JSON、日志或 Git 提交。
-
-## 3. SystemOne 请求格式
+## 1. SystemOne 请求格式
 
 ```json
 {
   "model": "jev-1.14.0",
-  "state": "{\\"reason_id\\":\\"r_0001\\",\\"generated_reason\\":\\"折叠收纳，卧室整理更方便\\"}",
+  "state": "{\"reason_id\":\"r_0001\",\"generated_reason\":\"折叠收纳，卧室整理更方便\"}",
   "questions": {
     "decision": {
       "type": "choice",
@@ -61,7 +63,7 @@ export MODELGO_API_KEY="<your-api-key>"
 }
 ```
 
-## 4. 本项目 Adapter
+## 2. 本项目 Adapter
 
 ```text
 JevAdapter.judge(fact_bundle) -> JevDecision
@@ -80,7 +82,7 @@ Adapter 位于：`jev_adapter.py`。
 - 对 `unverifiable/conflict` 事实阻止直接 `expose`；
 - 支持 dry-run 和本地测试。
 
-## 5. 最小调用方式
+## 3. 最小调用方式
 
 先使用 dry-run：
 
@@ -94,9 +96,9 @@ preview = JevAdapter(dry_run=True).judge(bundle)
 print(json.dumps(preview, ensure_ascii=False, indent=2))
 ```
 
-真实调用前设置 `MODELGO_API_KEY`，并显式使用 `dry_run=False`。真实调用会消耗接口额度。
+真实调用前设置 `JEV_ENDPOINT` 和 `JEV_API_KEY`，并显式使用 `dry_run=False`。真实调用会消耗接口额度。
 
-## 6. 安全要求
+## 4. 安全要求
 
 - 不在命令历史、代码、配置样例、日志和结果文件中打印密钥；
 - 不把完整 Authorization Header 写入 `tool_trace`；

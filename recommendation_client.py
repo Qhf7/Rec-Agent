@@ -1,4 +1,4 @@
-"""ModelGo DeepSeek fallback agent for structured recommendation-card generation."""
+"""Chat Completions client for structured recommendation-card generation."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ from typing import Any
 
 from jev_adapter import build_ssl_context
 
-DEFAULT_ENDPOINT = "https://api.modelgo.ai/v1/chat/completions"
-DEFAULT_MODEL = "deepseek-v4-flash"
+DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
+DEFAULT_MODEL = "deepseek-chat"
 
 
 class AgentConfigurationError(RuntimeError):
@@ -89,19 +89,20 @@ def parse_agent_cards(raw: str | dict, expected: dict[str, str]) -> list[dict]:
     return parsed
 
 
-class ModelGoAgent:
+class RecommendationClient:
     def __init__(
         self,
         *,
         api_key: str | None = None,
-        endpoint: str = DEFAULT_ENDPOINT,
-        model: str = DEFAULT_MODEL,
+        endpoint: str | None = None,
+        model: str | None = None,
         timeout: float = 60.0,
         dry_run: bool = True,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MODELGO_API_KEY")
-        self.endpoint = endpoint
-        self.model = model
+        self.api_key = api_key if api_key is not None else os.getenv("DEEPSEEK_API_KEY")
+        base_url = os.getenv("DEEPSEEK_BASE_URL") or DEFAULT_BASE_URL
+        self.endpoint = endpoint if endpoint is not None else base_url.rstrip("/") + "/chat/completions"
+        self.model = model if model is not None else os.getenv("DEEPSEEK_MODEL") or DEFAULT_MODEL
         self.timeout = timeout
         self.dry_run = dry_run
 
@@ -145,7 +146,7 @@ class ModelGoAgent:
         if self.dry_run:
             return {"dry_run": True, "request": payload}
         if not self.api_key:
-            raise AgentConfigurationError("MODELGO_API_KEY is required when dry_run=False")
+            raise AgentConfigurationError("DEEPSEEK_API_KEY is required when dry_run=False")
         request = urllib.request.Request(
             self.endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -166,6 +167,6 @@ class ModelGoAgent:
         try:
             content = body["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError) as exc:
-            raise AgentResponseError("ModelGo response missing choices[0].message.content") from exc
+            raise AgentResponseError("Recommendation provider response missing choices[0].message.content") from exc
         expected = {row["user_id"]: row["item_id"] for row in contexts}
         return parse_agent_cards(content, expected)
